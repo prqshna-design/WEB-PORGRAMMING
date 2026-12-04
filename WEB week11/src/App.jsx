@@ -3,6 +3,7 @@ import { useState } from "react";
 import "./App.css";
 import ProjectList from "./components/ProjectList";
 import FilterBar from "./components/FilterBar";
+import StudentDirectory from "./components/StudentDirectory";
 
 const projects = [
   {
@@ -51,6 +52,7 @@ function App() {
         <nav className="navigation">
           <a href="#home">Home</a>
           <a href="#projects">Projects</a>
+          <a href="#students">Students</a>
           <a href="#about">About</a>
         </nav>
 
@@ -99,7 +101,10 @@ function App() {
             </div>
           </div>
 
-          <div className="hero-art" aria-label="Decorative purple portfolio artwork">
+          <div
+            className="hero-art"
+            aria-label="Decorative purple portfolio artwork"
+          >
             <div className="art-circle circle-one"></div>
             <div className="art-circle circle-two"></div>
             <div className="art-star">✳</div>
@@ -107,7 +112,9 @@ function App() {
             <div className="art-card">
               <span className="art-card-label">A LITTLE BIT ABOUT ME</span>
               <div className="art-initials">P.</div>
-              <span className="art-card-bottom">LEARNING · BUILDING · GROWING</span>
+              <span className="art-card-bottom">
+                LEARNING · BUILDING · GROWING
+              </span>
             </div>
 
             <div className="art-sticker">MADE WITH ♡</div>
@@ -135,7 +142,9 @@ function App() {
           <div className="section-heading">
             <div>
               <span className="section-label">01 / MY WORK</span>
-              <h2>Selected <span>projects.</span></h2>
+              <h2>
+                Selected <span>projects.</span>
+              </h2>
               <p>
                 A collection of things I've designed, developed,
                 and learned along the way.
@@ -159,9 +168,12 @@ function App() {
           />
         </section>
 
+        {/* Student Directory Section */}
+        <StudentDirectory />
+
         {/* About Section */}
         <section className="about-section" id="about">
-          <div className="about-number">02 / A LITTLE ABOUT ME</div>
+          <div className="about-number">03 / A LITTLE ABOUT ME</div>
 
           <div className="about-content">
             <h2>
