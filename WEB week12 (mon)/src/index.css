@@ -1,0 +1,49 @@
+
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ROOT SETTINGS */
+:root {
+  font-family: Arial, sans-serif;
+  color: #30283a;
+  background: #f8f6f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* BODY */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8f6f2;
+}
+
+/* REACT ROOT */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* HEADINGS */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+/* BUTTONS */
+button {
+  font-family: inherit;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+}

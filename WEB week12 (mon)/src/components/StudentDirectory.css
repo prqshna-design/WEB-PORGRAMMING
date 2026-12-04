@@ -1,0 +1,87 @@
+.student-directory {
+  padding: 80px 7%;
+  background: #f7f3fc;
+  color: #39264c;
+}
+
+.directory-heading {
+  margin-bottom: 35px;
+}
+
+.directory-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.directory-heading h2 span {
+  color: #9167bd;
+}
+
+.directory-heading p {
+  color: #786b85;
+  font-size: 14px;
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.directory-card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #dfd0ef;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(70, 40, 100, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.directory-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(70, 40, 100, 0.13);
+}
+
+.directory-card h3 {
+  color: #684092;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.directory-id {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #f1e9fa;
+  color: #8052b2;
+  border-radius: 5px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.directory-card p {
+  color: #756b7e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.directory-card strong {
+  color: #39264c;
+}
+
+@media (max-width: 750px) {
+  .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-directory {
+    padding: 55px 20px;
+  }
+}
