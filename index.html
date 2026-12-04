@@ -965,7 +965,7 @@
   <!-- STATS -->
   <div class="stats">
     <div class="stat">
-      <strong>11</strong>
+      <strong>12</strong>
       <span>Weeks of Learning</span>
     </div>
 
@@ -1032,7 +1032,7 @@
           <p>Explore my weekly assignments, exercises, and coding projects.</p>
         </div>
 
-        <span class="section-side-note">WEEK 02 — WEEK 11</span>
+        <span class="section-side-note">WEEK 02 — WEEK 12</span>
       </div>
 
       <div class="toolbar">
@@ -1055,6 +1055,7 @@
           <option value="9">Week 9</option>
           <option value="10">Week 10</option>
           <option value="11">Week 11</option>
+          <option value="12">Week 12</option>
         </select>
       </div>
 
@@ -1294,6 +1295,15 @@
         files: [
           ["Live Demo — React Portfolio Gallery", "dist/"]
         ]
+      },
+      {
+        week: 12,
+        title: "Monday — React Shopping Cart",
+        description: "An interactive shopping cart built with React, featuring product cards, add and remove functionality, quantity controls, automatic price calculation, and a checkout summary.",
+        folder: "WEB week12 (mon)",
+        files: [
+          ["Live Demo — Shopping Cart", "dist/"]
+        ]
       }
     ];
 
@@ -1315,7 +1325,7 @@
 
       const count = document.createElement("span");
       count.className = "file-count";
-      count.textContent = item.week === 11
+      count.textContent = item.week >= 11
         ? "React Project"
         : item.files.length + " tasks";
 
@@ -1408,4 +1418,3 @@
 
 </body>
 </html>
-```
