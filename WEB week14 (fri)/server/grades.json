@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Prashna Rai",
+    "scores": [
+      74,
+      68,
+      77
+    ],
+    "average": 73,
+    "grade": "C"
+  },
+  {
+    "id": 2,
+    "name": "Minji Kim",
+    "scores": [
+      90,
+      85,
+      95
+    ],
+    "average": 90,
+    "grade": "A"
+  },
+  {
+    "id": 3,
+    "name": "Aarav Sharma",
+    "scores": [
+      82,
+      78,
+      84
+    ],
+    "average": 81.3,
+    "grade": "B"
+  },
+  {
+    "id": 4,
+    "name": "Jiwoo Lee",
+    "scores": [
+      61,
+      64,
+      67
+    ],
+    "average": 64,
+    "grade": "D"
+  },
+  {
+    "id": 5,
+    "name": "Daniel Park",
+    "scores": [
+      49,
+      55,
+      52
+    ],
+    "average": 52,
+    "grade": "F"
+  }
+]

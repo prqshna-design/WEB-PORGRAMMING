@@ -1,0 +1,18 @@
+
+{
+  "name": "week14-nodejs-lab",
+  "version": "1.0.0",
+  "description": "Week 14 Friday - Node.js Server Systems Lab",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "grades": "node grades.js",
+    "exercise:1": "node exercises/exercise1.js",
+    "exercise:2": "node exercises/exercise2.js",
+    "exercise:3": "node exercises/exercise3.js",
+    "exercise:4": "node exercises/exercise4.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}
