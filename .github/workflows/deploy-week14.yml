@@ -1,0 +1,46 @@
+
+name: Deploy Week 14
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'week14/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: WEB week14 (mon)
+        run: npm ci
+
+      - name: Build React project
+        working-directory: WEB week14 (mon)
+        run: npm run build
+
+      - name: Publish website
+        run: |
+          mkdir -p week14
+          cp -r "WEB week14 (mon)/dist/." week14/
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add week14/
+          git diff --cached --quiet || (git commit -m "Deploy Week 14 website" && git push)

@@ -965,7 +965,7 @@
   <!-- STATS -->
   <div class="stats">
     <div class="stat">
-      <strong>12</strong>
+      <strong>14</strong>
       <span>Weeks of Learning</span>
     </div>
 
@@ -1032,7 +1032,7 @@
           <p>Explore my weekly assignments, exercises, and coding projects.</p>
         </div>
 
-        <span class="section-side-note">WEEK 02 — WEEK 12</span>
+        <span class="section-side-note">WEEK 02 — WEEK 14</span>
       </div>
 
       <div class="toolbar">
@@ -1056,6 +1056,7 @@
           <option value="10">Week 10</option>
           <option value="11">Week 11</option>
           <option value="12">Week 12</option>
+          <option value="14">Week 14</option>
         </select>
       </div>
 
@@ -1304,6 +1305,17 @@
         files: [
           ["Live Demo — Shopping Cart", "dist/"]
         ]
+      },
+      {
+        week: 14,
+        title: "Monday — React GitHub API Portfolio",
+        description: "A React portfolio using the GitHub API to display repositories, filter projects by programming language, view project details and recent commits, and fetch GitHub profile information.",
+        folder: "WEB week14 (mon)",
+        sourceFolder: "WEB week14 (mon)",
+       files: [
+  ["Live Demo — React GitHub API Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/"],
+  ["API Integration Exercises", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/#/exercises"]
+]
       }
     ];
 
@@ -1345,10 +1357,12 @@
         const link = document.createElement("a");
         link.className = "task-link";
 
-        link.href = "./" +
-          encodeURIComponent(item.folder) +
-          "/" +
-          file[1].split("/").map(encodeURIComponent).join("/");
+        link.href = file[1].startsWith("http")
+          ? file[1]
+          : "./" +
+            encodeURIComponent(item.folder) +
+            "/" +
+            file[1].split("/").map(encodeURIComponent).join("/");
 
         link.textContent = file[0] + " ↗";
         link.target = "_blank";
@@ -1362,7 +1376,7 @@
 
       source.href =
         "https://github.com/prqshna-design/WEB-PORGRAMMING/tree/main/" +
-        item.folder.split("/").map(encodeURIComponent).join("/");
+        (item.sourceFolder || item.folder).split("/").map(encodeURIComponent).join("/");
 
       source.textContent = "View Source ↗";
       source.target = "_blank";
