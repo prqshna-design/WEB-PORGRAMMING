@@ -1,3 +1,4 @@
+
 name: Deploy Week 14 Friday
 
 on:
@@ -23,7 +24,7 @@ jobs:
       - name: Publish Week 14 Friday
         run: |
           mkdir -p week14/fri
-          cp "WEB week14 (fri)/index.html" week14/fri/
+          cp "WEB week14 (fri)/index.html" week14/fri/index.html
 
       - name: Commit and push
         run: |
