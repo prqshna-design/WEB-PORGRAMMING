@@ -10,880 +10,172 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --purple: #7953b8;
-      --purple-dark: #4f347e;
-      --purple-deep: #382452;
-      --lavender: #e9defa;
-      --lavender-light: #f1eafd;
-      --background: #f8f5ff;
-      --white: #ffffff;
-      --text: #302442;
-      --muted: #81758f;
-      --border: #e5dcf1;
-      --pink: #f4e8f7;
-      --shadow: 0 12px 35px rgba(79, 52, 126, 0.08);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
     body {
       font-family: 'DM Sans', sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.7;
+      background: #fff8fc;
+      color: #49364b;
+      line-height: 1.6;
     }
-
-    a {
-      color: inherit;
-    }
-
-    button,
-    input,
-    select {
-      font: inherit;
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      min-height: 76px;
-      padding: 14px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-      background: rgba(248, 245, 255, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--purple-dark);
-      text-decoration: none;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--purple);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 1px;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--purple);
-    }
-
-    .nav-contact {
-      padding: 10px 17px;
-      border: 1px solid var(--purple);
-      border-radius: 30px;
-      color: var(--purple-dark) !important;
-    }
-
-    .nav-contact:hover {
-      background: var(--purple);
-      color: white !important;
-    }
-
-    /* HERO */
 
     .hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 570px;
-      padding: 90px 9% 75px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 50px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border: 1px solid #d8c6f2;
-      border-radius: 30px;
-      color: var(--purple);
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--purple);
-    }
-
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(55px, 7vw, 88px);
-      line-height: 1.06;
-      margin: 25px 0 22px;
-      letter-spacing: -3px;
-      color: var(--purple-deep);
-    }
-
-    .gradient {
-      color: var(--purple);
-      font-style: italic;
-    }
-
-    .hero-description {
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 20px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 11px;
-      transition: 0.25s ease;
-    }
-
-    .primary {
-      background: var(--purple);
-      color: white;
-      border: 1px solid var(--purple);
-    }
-
-    .primary:hover {
-      background: var(--purple-dark);
-      transform: translateY(-3px);
-    }
-
-    .secondary {
-      background: transparent;
-      color: var(--purple-dark);
-      border: 1px solid #cbb9e7;
-    }
-
-    .secondary:hover {
-      background: var(--lavender);
-      transform: translateY(-3px);
-    }
-
-    .hero-note {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 45px;
-      color: #a193b5;
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-
-    /* HERO DECORATION */
-
-    .hero-art {
-      position: relative;
-      min-height: 350px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .art-circle {
-      position: absolute;
-      border-radius: 50%;
-    }
-
-    .circle-one {
-      width: 310px;
-      height: 310px;
-      background: #e9defa;
-    }
-
-    .circle-two {
-      width: 225px;
-      height: 225px;
-      background: #d4c0f1;
-    }
-
-    .art-card {
-      position: relative;
-      z-index: 2;
-      width: 235px;
-      height: 280px;
-      padding: 23px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: white;
-      border: 1px solid #eee5fa;
-      box-shadow: 12px 15px 0 rgba(79, 52, 126, 0.12);
-      transform: rotate(-5deg);
-    }
-
-    .art-card small,
-    .art-card-bottom {
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 8px;
-      letter-spacing: 1px;
-    }
-
-    .art-initial {
+      padding: 80px 20px 60px;
       text-align: center;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 145px;
-      line-height: 1;
-      color: var(--purple);
+      background: linear-gradient(135deg, #f5eafa, #ffeaf3);
     }
 
-    .art-star {
-      position: absolute;
-      z-index: 3;
-      top: 12px;
-      right: 25px;
-      color: var(--purple);
-      font-size: 55px;
+    .hero-label {
+      color: #b56e9b;
+      font-size: 12px;
+      letter-spacing: 4px;
+      font-weight: 700;
     }
 
-    .art-sticker {
-      position: absolute;
-      z-index: 4;
-      right: 0;
-      bottom: 25px;
-      padding: 12px 17px;
-      background: var(--purple-dark);
-      color: white;
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1px;
-      transform: rotate(5deg);
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 58px);
+      margin: 15px 0;
     }
 
-    /* STATS */
-
-    .stats {
-      max-width: 850px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stat {
-      padding: 25px 12px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--purple);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 27px;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* MAIN CONTENT */
-
-    main {
-      max-width: 1300px;
+    .hero p {
+      color: #806d80;
+      max-width: 600px;
       margin: auto;
-      padding: 85px 7% 90px;
     }
 
-    section[id] {
-      scroll-margin-top: 100px;
+    .hero-tag {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 9px 20px;
+      border-radius: 30px;
+      background: white;
+      color: #a76691;
+      font-size: 13px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 22px;
     }
 
     .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 25px;
-      margin-bottom: 32px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      color: var(--purple);
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-    }
-
-    .section-heading h2,
-    .about h2 {
-      margin-top: 10px;
-      color: var(--purple-dark);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(30px, 4vw, 40px);
-      line-height: 1.2;
-    }
-
-    .section-heading h2 span {
-      color: var(--purple);
-      font-style: italic;
-    }
-
-    .section-heading p {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .section-side-note {
-      color: #a193b5;
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    /* TEAM PROJECT */
-
-    .team-projects {
-      margin-bottom: 95px;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .project-card {
-      padding: 30px;
-      background: #eee8fa;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 17px 35px rgba(79, 52, 126, 0.12);
-    }
-
-    .project-tag {
-      display: inline-block;
-      padding: 6px 11px;
-      background: var(--purple);
-      color: white;
-      border-radius: 20px;
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-
-    .project-card h3 {
-      margin: 16px 0 10px;
-      color: var(--purple-dark);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 29px;
-    }
-
-    .project-card p {
-      margin-bottom: 20px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .project-links a {
-      display: inline-block;
-      padding: 10px 14px;
-      background: var(--purple);
-      color: white;
-      border: 1px solid var(--purple);
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 10px;
-      transition: 0.2s ease;
-    }
-
-    .project-links a:hover {
-      background: var(--purple-dark);
-      border-color: var(--purple-dark);
-      transform: translateY(-2px);
-    }
-
-    .project-links a:last-child {
-      background: transparent;
-      color: var(--purple-dark);
-    }
-
-    .project-links a:last-child:hover {
-      background: var(--purple-dark);
-      color: white;
-    }
-
-    /* HOMEWORK TOOLBAR */
-
-    .homework-section {
-      margin-bottom: 90px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       margin-bottom: 28px;
     }
 
-    .search-box,
-    .filter {
-      min-height: 46px;
-      padding: 12px 15px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
     }
 
-    .search-box {
-      flex: 1;
-      min-width: 220px;
+    .section-heading p {
+      color: #988497;
+      margin-top: 5px;
     }
 
-    .filter {
-      min-width: 145px;
-      cursor: pointer;
-    }
-
-    .search-box:focus,
-    .filter:focus {
-      outline: 2px solid var(--purple);
-      outline-offset: 2px;
-    }
-
-    /* HOMEWORK CARDS */
-
-    .week-grid {
+    .weeks-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
     }
 
     .week-card {
-      min-width: 0;
-      padding: 27px;
       background: white;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 6px 22px rgba(79, 52, 126, 0.05);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .week-card:nth-child(3n + 2) {
-      background: #f1eafd;
-    }
-
-    .week-card:nth-child(3n) {
-      background: #f7effa;
+      border: 1px solid #f0dfeb;
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 5px 20px #70465a0d;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .week-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 14px 30px rgba(79, 52, 126, 0.1);
+      box-shadow: 0 10px 25px #70465a18;
     }
 
-    .card-top {
+    .week-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       margin-bottom: 15px;
     }
 
-    .week-label {
-      color: var(--purple);
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 1.5px;
+    .week-number {
+      background: #f7e8f1;
+      color: #a86691;
+      border-radius: 30px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .file-count {
-      padding: 5px 10px;
-      background: #e8def7;
-      color: var(--purple-dark);
-      border-radius: 20px;
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
+    .task-count {
+      color: #aa99a9;
+      font-size: 12px;
     }
 
     .week-card h3 {
-      margin-bottom: 10px;
-      color: var(--purple-dark);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 23px;
-      line-height: 1.35;
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      margin-bottom: 8px;
     }
 
     .week-description {
+      color: #89798a;
+      font-size: 13px;
       margin-bottom: 20px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.9;
     }
 
     .task-links {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 9px;
     }
 
-    .task-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 9px 12px;
-      background: var(--purple);
-      color: white;
-      border: 1px solid var(--purple);
-      border-radius: 4px;
+    .task-links a {
+      display: block;
       text-decoration: none;
-      font-size: 10px;
-      overflow-wrap: anywhere;
-      transition: 0.2s ease;
+      color: #a45f8a;
+      background: #fff3f9;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
     }
 
-    .task-link:hover {
-      background: var(--purple-dark);
-      border-color: var(--purple-dark);
-      transform: translateY(-2px);
+    .task-links a:hover {
+      background: #f4dfeb;
     }
 
-    .source-link {
-      background: transparent;
-      color: var(--purple-dark);
-      border-color: #bda9df;
+    .task-links a.source-link {
+      background: #f5f1fa;
+      color: #81709b;
     }
-
-    .source-link:hover {
-      background: var(--purple-dark);
-      color: white;
-      border-color: var(--purple-dark);
-    }
-
-    .empty-message {
-      display: none;
-      padding: 35px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    /* ABOUT */
-
-    .about {
-      position: relative;
-      overflow: hidden;
-      padding: 45px;
-      background: #eee7fa;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .about h2 {
-      font-size: 30px;
-    }
-
-    .about p {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      margin-top: 15px;
-      color: #766a88;
-      font-size: 12px;
-      line-height: 2;
-    }
-
-    .about-decoration {
-      position: absolute;
-      right: 7%;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #d7c6ef;
-      font-size: 150px;
-    }
-
-    /* FOOTER */
 
     footer {
-      padding: 30px 7%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      background: #f0eafb;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 10px;
+      text-align: center;
+      padding: 30px 20px;
+      color: #a18fa1;
+      border-top: 1px solid #f0e5ee;
+      font-size: 13px;
     }
 
-    .footer-logo {
-      color: var(--purple-dark);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 24px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .footer-logo span,
-    footer strong {
-      color: var(--purple);
-    }
-
-    .back-top {
-      color: var(--purple);
-      text-decoration: none;
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-
-    /* ACCESSIBILITY */
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
-      outline: 3px solid #a98bdc;
-      outline-offset: 3px;
-    }
-
-    /* RESPONSIVE DESIGN */
-
-    @media (max-width: 850px) {
+    @media (max-width: 550px) {
       .hero {
-        padding-left: 6%;
-        padding-right: 6%;
-        gap: 20px;
+        padding: 55px 20px;
       }
 
-      .hero-art {
-        transform: scale(0.85);
-      }
-
-      main {
-        padding-left: 5%;
-        padding-right: 5%;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .navbar {
-        padding: 13px 5%;
-        gap: 12px;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
-
-      .nav-links a {
-        font-size: 9px;
-      }
-
-      .nav-contact {
-        display: none;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 65px 6% 45px;
-        gap: 15px;
-      }
-
-      h1 {
-        font-size: clamp(53px, 12vw, 72px);
-        letter-spacing: -2px;
-      }
-
-      .hero-art {
-        min-height: 300px;
-        transform: scale(0.82);
-        margin-top: -10px;
-      }
-
-      .stats {
-        margin: 0 5%;
-      }
-
-      .stat {
-        padding: 20px 5px;
-      }
-
-      .stat strong {
-        font-size: 20px;
-      }
-
-      .stat span {
-        font-size: 8px;
-      }
-
-      main {
-        padding-top: 60px;
-        padding-bottom: 65px;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .section-side-note {
-        display: none;
-      }
-
-      .project-grid,
-      .week-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .team-projects,
-      .homework-section {
-        margin-bottom: 70px;
-      }
-
-      .project-card,
-      .week-card {
-        padding: 24px;
-      }
-
-      .about {
-        padding: 32px 25px;
-      }
-
-      .about-decoration {
-        right: 10px;
-        top: 15px;
-        transform: none;
-        font-size: 90px;
-        opacity: 0.65;
-      }
-
-      .about h2 {
-        position: relative;
-        z-index: 1;
-        font-size: 26px;
-      }
-
-      footer {
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
-        padding: 28px 5%;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .nav-links {
-        gap: 10px;
-      }
-
-      .nav-links a {
-        font-size: 8px;
-      }
-
-      .hero-note {
-        gap: 7px;
-        font-size: 8px;
-      }
-
-      .filter {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+      .container {
+        padding: 35px 18px;
       }
     }
   </style>
@@ -891,481 +183,90 @@
 
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="navbar">
-    <a class="logo" href="#home">PR<span>.</span></a>
-
-    <ul class="nav-links">
-      <li><a href="#home">HOME</a></li>
-      <li><a href="#team-projects">PROJECTS</a></li>
-      <li><a href="#homework">HOMEWORK</a></li>
-      <li><a href="#about">ABOUT</a></li>
-    </ul>
-
-    <a class="nav-contact" href="mailto:prashna@gmail.com">LET'S CONNECT ↗</a>
-  </nav>
-
-  <!-- HERO -->
-  <header class="hero" id="home">
-    <div class="hero-content">
-      <span class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        MY WEB DEVELOPMENT JOURNEY
-      </span>
-
-      <h1>
-        Web Programming
-        <br>
-        <span class="gradient">Portfolio.</span>
-      </h1>
-
-      <p class="hero-description">
-        Hi, I'm Prashna Rai! Welcome to my web programming portfolio.
-        This is where I share my learning journey, weekly assignments,
-        creative experiments, and projects built with code.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="button primary" href="#homework">
-          Explore My Work ↓
-        </a>
-
-        <a class="button secondary"
-           href="https://github.com/prqshna-design/WEB-PORGRAMMING"
-           target="_blank"
-           rel="noopener noreferrer">
-          View GitHub ↗
-        </a>
-      </div>
-
-      <div class="hero-note">
-        <span>DESIGN</span>
-        <span>✳</span>
-        <span>DEVELOPMENT</span>
-        <span>✳</span>
-        <span>CREATIVITY</span>
-      </div>
-    </div>
-
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-circle circle-one"></div>
-      <div class="art-circle circle-two"></div>
-
-      <div class="art-card">
-        <small>A LITTLE BIT ABOUT ME</small>
-        <div class="art-initial">P.</div>
-        <span class="art-card-bottom">LEARNING · BUILDING · GROWING</span>
-      </div>
-
-      <div class="art-star">✳</div>
-      <div class="art-sticker">MADE WITH ♡</div>
-    </div>
+  <header class="hero">
+    <p class="hero-label">MY LEARNING JOURNEY</p>
+    <h1>Web Programming Portfolio</h1>
+    <p>
+      Hello! I'm Prashna Rai, a Computer Engineering student.
+      Welcome to my collection of weekly assignments, exercises,
+      and projects created while learning web programming.
+    </p>
+    <span class="hero-tag">HTML · CSS · JavaScript · React</span>
   </header>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat">
-      <strong>15</strong>
-      <span>Weeks of Learning</span>
+  <main class="container">
+    <div class="section-heading">
+      <h2>My Weekly Projects</h2>
+      <p>Explore my assignments and projects throughout the semester.</p>
     </div>
 
-    <div class="stat">
-      <strong id="total-files">0</strong>
-      <span>Assignment Links</span>
-    </div>
-
-    <div class="stat">
-      <strong>HTML · CSS · JS</strong>
-      <span>Core Technologies</span>
-    </div>
-  </div>
-
-  <main>
-
-    <!-- TEAM PROJECTS -->
-    <section id="team-projects" class="team-projects">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">01 / COLLABORATION</span>
-          <h2>Team <span>Projects.</span></h2>
-          <p>Projects created through teamwork, creativity, and collaboration.</p>
-        </div>
-
-        <span class="section-side-note">WORKING TOGETHER ✳</span>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card">
-          <span class="project-tag">GROUP PROJECT</span>
-
-          <h3>SeoulMate</h3>
-
-          <p>
-            A travel and shopping guide introducing exciting destinations
-            in Myeongdong, Seoul, including Daiso, Nike, and CASETiFY.
-            Explore shopping places and experiences around the city.
-          </p>
-
-          <div class="project-links">
-            <a href="https://seoulmate-chi.vercel.app/en/guide"
-               target="_blank"
-               rel="noopener noreferrer">
-              Visit SeoulMate Website ↗
-            </a>
-
-            <a href="https://github.com/sabhyatachhetri45-dev/seoul"
-               target="_blank"
-               rel="noopener noreferrer">
-              View Source ↗
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- HOMEWORK COLLECTION -->
-    <section id="homework" class="homework-section">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">02 / LEARNING BY DOING</span>
-          <h2>My Homework <span>Collection.</span></h2>
-          <p>Explore my weekly assignments, exercises, and coding projects.</p>
-        </div>
-
-        <span class="section-side-note">WEEK 02 — WEEK 14</span>
-      </div>
-
-      <div class="toolbar">
-        <input
-          type="search"
-          id="search"
-          class="search-box"
-          placeholder="Search weeks, tasks, or projects..."
-          aria-label="Search homework">
-
-        <select id="week-filter" class="filter" aria-label="Filter by week">
-          <option value="all">All Weeks</option>
-          <option value="2">Week 2</option>
-          <option value="3">Week 3</option>
-          <option value="4">Week 4</option>
-          <option value="5">Week 5</option>
-          <option value="6">Week 6</option>
-          <option value="7">Week 7</option>
-          <option value="8">Week 8</option>
-          <option value="9">Week 9</option>
-          <option value="10">Week 10</option>
-          <option value="11">Week 11</option>
-          <option value="12">Week 12</option>
-<option value="13">Week 13</option>
-<option value="14">Week 14</option>
-        </select>
-      </div>
-
-      <div class="week-grid" id="week-grid"></div>
-
-      <div class="empty-message" id="empty-message" role="status">
-        No matching homework found. Try another search.
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <span class="section-label">03 / ABOUT THIS WEBSITE</span>
-
-      <h2>A little about this portfolio ✳</h2>
-
-      <p>
-        This portfolio documents my progress in web programming, from
-        basic HTML and CSS to JavaScript projects, forms, performance
-        optimization, React development, and web accessibility.
-        Each assignment links to its corresponding project or source
-        file in my GitHub repository. It represents what I've learned,
-        what I've built, and how I'm growing as a developer.
-      </p>
-
-      <div class="about-decoration" aria-hidden="true">✳</div>
-    </section>
-
+    <div class="weeks-grid" id="weeksGrid"></div>
   </main>
 
-  <!-- FOOTER -->
   <footer>
-    <a href="#home" class="footer-logo">PR<span>.</span></a>
-
-    <p>Made with ♡ by <strong>Prashna Rai</strong></p>
-
-    <a href="#home" class="back-top">BACK TO TOP ↑</a>
-
-    <p>© 2026 · WEB PROGRAMMING PORTFOLIO</p>
+    © 2026 Prashna Rai · Web Programming Portfolio
   </footer>
 
   <script>
-    const weeks = [
+    const projects = [
       {
-        week: 2,
-        title: "Monday — HTML Basics",
-        description: "Foundational HTML exercises and webpage practice.",
-        folder: "WEB week2 (mon)",
+        week: 12,
+        title: "Monday — React Shopping Cart",
+        description: "An interactive shopping cart built with React, featuring product cards, add and remove functionality, quantity controls, automatic price calculation, and a checkout summary.",
+        folder: "WEB week12 (mon)",
         files: [
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"],
-          ["Task 3", "task3.html"],
-          ["Task 4", "task4.html"],
-          ["Task 5", "task5.html"],
-          ["Task 6", "task6.html"],
-          ["Task 7", "task7.html"],
-          ["Task 8", "task8.html"]
+          [
+            "Live Demo — Shopping Cart",
+            "https://prqshna-design.github.io/WEB-PORGRAMMING/week12-mon/"
+          ]
         ]
       },
-      {
-        week: 2,
-        title: "Friday — HTML & CSS",
-        description: "More HTML and CSS practice from Friday's class.",
-        folder: "WEB week2 (fri)",
-        files: [
-          ["Main Page", "index.html"],
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"],
-          ["Task 3", "task3.html"],
-          ["Task 4", "task4.html"],
-          ["Task 5", "task5.html"],
-          ["Task 6", "task6.html"],
-          ["Task 7", "task7.html"],
-          ["Task 8", "task8.html"]
-        ]
-      },
-      {
-        week: 3,
-        title: "Monday — Web Exercises",
-        description: "Weekly HTML and web development practice.",
-        folder: "WEB week3 (mon)",
-        files: [
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"],
-          ["Task 3", "task3.html"],
-          ["Task 4", "task4.html"],
-          ["Task 5", "task5.html"],
-          ["Task 6", "task6.html"],
-          ["Task 7", "task7.html"],
-          ["Task 8", "task8.html"]
-        ]
-      },
-      {
-        week: 3,
-        title: "Friday — Web Exercises",
-        description: "Friday's coding assignments.",
-        folder: "WEB week3 (fri)",
-        files: [
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"],
-          ["Task 3", "task3.html"],
-          ["Task 4", "task4.html"],
-          ["Task 5", "task5.html"],
-          ["Task 6", "task6.html"],
-          ["Task 7", "task7.html"]
-        ]
-      },
-      {
-        week: 4,
-        title: "Monday — JavaScript",
-        description: "JavaScript exercises and interactive webpage practice.",
-        folder: "WEB week4 (mon)",
-        files: [
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"],
-          ["Task 3", "task3.html"],
-          ["Task 4", "task4.html"]
-        ]
-      },
-      {
-        week: 5,
-        title: "Web Programming Exercises",
-        description: "HTML, CSS, and programming practice.",
-        folder: "WEB week5",
-        files: [
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"]
-        ]
-      },
-      {
-        week: 6,
-        title: "Monday — Random Joke",
-        description: "JavaScript joke-fetching project.",
-        folder: "WEB week6 (mon)",
-        files: [
-          ["Random Joke", "task1(JOKE).html"]
-        ]
-      },
-      {
-        week: 6,
-        title: "Friday — JavaScript Projects",
-        description: "Weather, cryptocurrency, country data, and API projects.",
-        folder: "WEB week6 (fri)",
-        files: [
-          ["Main Page", "index.html"],
-          ["Country Demographic", "country demographic.html"],
-          ["Cryptocurrency Tracker", "cryptocurrency tracker.html"],
-          ["GitHub Repo", "github repo.html"],
-          ["JSONPlaceholder", "jsoonplaceholder.html"],
-          ["Open Meteo Weather", "openmetoe weather.html"],
-          ["Random Dog", "random dog.html"],
-          ["Untitled Project", "Untitled-4.html"]
-        ]
-      },
-      {
-        week: 7,
-        title: "Web Accessibility",
-        description: "Accessibility exercises and inclusive web design.",
-        folder: "WEB week7",
-        files: [
-          ["Main Page", "index.html"],
-          ["Task 1", "task1.html"],
-          ["Task 2", "task2.html"],
-          ["Task 3", "task3.html"],
-          ["Task 4", "task4.html"],
-          ["Task 5", "task5.html"],
-          ["Task 6", "task6.html"]
-        ]
-      },
-      {
-        week: 8,
-        title: "Monday — HTML Forms",
-        description: "Contact forms, registration forms, and form structure.",
-        folder: "WEB week8 (mon)",
-        files: [
-          ["Main Page", "index.html"],
-          ["Contact Form", "contact form.html"],
-          ["Student Registration", "student registration.html"]
-        ]
-      },
-      {
-        week: 8,
-        title: "Friday — Form Elements",
-        description: "Input types, labels, grouping, CSS pseudo-classes, and validation.",
-        folder: "WEB week8 (fri)",
-        files: [
-          ["Main Page", "index.html"],
-          ["CSS Pseudo Classes", "css pseudo classes.html"],
-          ["Element", "element.html"],
-          ["Grouping Fields", "grouping fields.html"],
-          ["Homework Registration", "homework registration.html"],
-          ["Input Types", "input types.html"],
-          ["JavaScript Validation", "js validation.html"],
-          ["Labels & Accessibility", "labels & accessibility.html"],
-          ["Validation Attributes", "validation attributes.html"],
-          ["Why Forms?", "why forms.html"]
-        ]
-      },
-      {
-        week: 9,
-        title: "Monday — Performance Optimization",
-        description: "Lighthouse results, image formats, and deferred scripts.",
-        folder: "WEB week9 (mon)",
-        files: [
-          ["Performance Overview", "performance.html"],
-          ["E1 — Lighthouse Results", "e1-lighthouse-results.html"],
-          ["E2 — Image Formats", "e2-image-formats.html"],
-          ["E3 — Defer Scripts", "e3-defer-scripts.html"]
-        ]
-      },
-      {
-        week: 9,
-        title: "Friday — Accessibility",
-        description: "Accessibility homework and Lighthouse screenshots.",
-        folder: "WEB week9 (fri)",
-        files: [
-          ["Accessibility", "accessibility.html"],
-          ["Lighthouse — Before", "before lighthouse.png"],
-          ["Lighthouse — After", "after lighthouse.png"]
-        ]
-      },
-      {
-        week: 10,
-        title: "Personal Portfolio Website & GitHub Pages Deployment",
-        description: "My personal portfolio website, deployed using GitHub Pages, with responsive design, dark mode, and accessibility testing.",
-        folder: "WEB week10",
-        files: [
-          ["View Personal Portfolio", "portfolio.html"],
-          ["View Task 2 – Portfolio Deployment", "task2.html"]
-        ]
-      },
-      {
-        week: 11,
-        title: "React Portfolio Gallery",
-        description: "A React project featuring reusable components, project cards, technology filters, and a responsive editorial design.",
-        folder: "WEB week11",
-        files: [
-          ["Live Demo — React Portfolio Gallery", "dist/"]
-        ]
-      },
-      
-{
-  week: 12,
-  title: "Monday — React Shopping Cart",
-  description: "An interactive shopping cart built with React, featuring product cards, add and remove functionality, quantity controls, automatic price calculation, and a checkout summary.",
-  folder: "WEB week12 (mon)",
-  files: [
-    ["Live Demo — Shopping Cart", "https://prqshna-design.github.io/WEB-PORGRAMMING/week12-mon/"]
-  ]
-},
-
-    
-{
-  week: 13,
-  title: "Monday — React Registration Wizard",
-  description: "A React project featuring a Student Profile Editor and a three-step Registration Wizard with form validation and progress tracking.",
-  folder: "WEB week13 (mon)",
-  sourceFolder: "WEB week13 (mon)/WEB week13 (mon)",
-  files: [
-    ["Student Profile Editor", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/"],
-    ["Registration Wizard", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/#/registration"]
-  ]
-},
-      
-{
-  week: 13,
-  title: "Friday — React Router Portfolio",
-  description: "A React single-page portfolio built with React Router, featuring shared layouts, active navigation, dynamic project details, centralized project data, and a controlled contact form.",
-  folder: "WEB week13 (fri)",
-  files: [
-    ["Live Demo — React Router Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13/"]
-  ]
-},
 
       {
-        week: 14,
-        title: "Monday — React GitHub API Portfolio",
-        description: "A React portfolio using the GitHub API to display repositories, filter projects by programming language, view project details and recent commits, and fetch GitHub profile information.",
-        folder: "WEB week14 (mon)",
-        sourceFolder: "WEB week14 (mon)",
-      files: [
-  ["Live Demo — React GitHub API Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/"],
-  ["API Integration Exercises", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/#/exercises"]
-]
+        week: 13,
+        title: "Monday — React Registration Wizard",
+        description: "A React project featuring a Student Profile Editor and a three-step Registration Wizard with form validation and progress tracking.",
+        folder: "WEB week13 (mon)",
+        files: [
+          [
+            "Student Profile Editor",
+            "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/"
+          ],
+          [
+            "Registration Wizard",
+            "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/#/registration"
+          ]
+        ]
+      },
+
+      {
+        week: 13,
+        title: "Friday — React Projects",
+        description: "React exercises and projects created for Week 13 Friday.",
+        folder: "WEB week13 (fri)",
+        files: [
+          [
+            "Live Demo",
+            "https://prqshna-design.github.io/WEB-PORGRAMMING/week13/"
+          ]
+        ]
       }
     ];
-
-    const grid = document.getElementById("week-grid");
-    const search = document.getElementById("search");
-    const filter = document.getElementById("week-filter");
-    const emptyMessage = document.getElementById("empty-message");
 
     function createCard(item) {
       const card = document.createElement("article");
       card.className = "week-card";
 
       const top = document.createElement("div");
-      top.className = "card-top";
+      top.className = "week-top";
 
       const label = document.createElement("span");
-      label.className = "week-label";
+      label.className = "week-number";
       label.textContent = "WEEK " + item.week;
 
       const count = document.createElement("span");
-      count.className = "file-count";
-      count.textContent = item.week >= 11
-        ? "React Project"
-        : item.files.length + " tasks";
+      count.className = "task-count";
+      count.textContent = item.files.length + " tasks";
 
       top.append(label, count);
 
@@ -1381,79 +282,38 @@
 
       item.files.forEach(function(file) {
         const link = document.createElement("a");
-        link.className = "task-link";
+        link.textContent = file[0];
+        link.href = file[1];
 
-        link.href = file[1].startsWith("http")
-          ? file[1]
-          : "./" +
-            encodeURIComponent(item.folder) +
-            "/" +
-            file[1].split("/").map(encodeURIComponent).join("/");
-
-        link.textContent = file[0] + " ↗";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+        if (file[1].startsWith("http")) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
 
         links.appendChild(link);
       });
 
-      const source = document.createElement("a");
-      source.className = "task-link source-link";
-
-      source.href =
+      const sourceLink = document.createElement("a");
+      sourceLink.textContent = "View Source on GitHub";
+      sourceLink.href =
         "https://github.com/prqshna-design/WEB-PORGRAMMING/tree/main/" +
-        (item.sourceFolder || item.folder).split("/").map(encodeURIComponent).join("/");
+        encodeURIComponent(item.folder).replace(/%2F/g, "/");
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.className = "source-link";
 
-      source.textContent = "View Source ↗";
-      source.target = "_blank";
-      source.rel = "noopener noreferrer";
-
-      links.appendChild(source);
+      links.appendChild(sourceLink);
 
       card.append(top, title, description, links);
 
       return card;
     }
 
-    function renderCards() {
-      const query = search.value.trim().toLowerCase();
-      const selectedWeek = filter.value;
+    const weeksGrid = document.getElementById("weeksGrid");
 
-      grid.innerHTML = "";
-
-      const filtered = weeks.filter(function(item) {
-        const matchesWeek =
-          selectedWeek === "all" ||
-          String(item.week) === selectedWeek;
-
-        const searchableText = (
-          "week " + item.week + " " +
-          item.title + " " +
-          item.description + " " +
-          item.files.map(file => file[0]).join(" ")
-        ).toLowerCase();
-
-        return matchesWeek && searchableText.includes(query);
-      });
-
-      filtered.forEach(function(item) {
-        grid.appendChild(createCard(item));
-      });
-
-      emptyMessage.style.display =
-        filtered.length === 0 ? "block" : "none";
-    }
-
-    const totalFiles = weeks.reduce(function(total, item) {
-      return total + item.files.length;
-    }, 0);
-
-    document.getElementById("total-files").textContent = totalFiles;
-
-    search.addEventListener("input", renderCards);
-    filter.addEventListener("change", renderCards);
-
-    renderCards();
+    projects.forEach(function(item) {
+      weeksGrid.appendChild(createCard(item));
+    });
   </script>
 
 </body>
