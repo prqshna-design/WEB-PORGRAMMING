@@ -1,4 +1,5 @@
-
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import MultiStepRegistration from './MultiStepRegistration'
 import { useState } from 'react'
 import './App.css'
 
@@ -10,7 +11,7 @@ const initialForm = {
   bio: '',
 }
 
-function App() {
+function StudentProfile() {
   const [form, setForm] = useState(initialForm)
   const [photo, setPhoto] = useState('')
   const [skills, setSkills] = useState([])
@@ -265,8 +266,20 @@ function App() {
             </div>
           )}
         </section>
-      </div>
+            </div>
+
+
     </main>
+  )
+}
+function App() {
+  return (
+    <BrowserRouter basename="/WEB-PORGRAMMING/week13-mon">
+      <Routes>
+        <Route path="/" element={<StudentProfile />} />
+        <Route path="/registration" element={<MultiStepRegistration />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
