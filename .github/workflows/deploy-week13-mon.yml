@@ -1,0 +1,41 @@
+
+name: Deploy Week 13 Monday
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "WEB week13 (mon)/**"
+      - ".github/workflows/deploy-week13-mon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies and build
+        working-directory: "WEB week13 (mon)"
+        run: |
+          npm install
+          npm run build
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: "WEB week13 (mon)/dist"
+          destination_dir: "week13-mon"
+          keep_files: true
