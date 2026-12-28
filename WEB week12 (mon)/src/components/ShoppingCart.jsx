@@ -1,142 +1,190 @@
 
-import { useState } from "react";
-import ProductList from "./ProductList";
-import CartSidebar from "./CartSidebar";
-import Checkout from "./Checkout";
+import { useState } from 'react'
+import './ShoppingCart.css'
 
 const products = [
   {
     id: 1,
-    name: "Canvas Tote Bag",
-    price: 12000,
-    image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500",
+    name: 'Wireless Headphones',
+    price: 45000,
+    imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'
   },
   {
     id: 2,
-    name: "Ceramic Coffee Mug",
-    price: 8500,
-    image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500",
+    name: 'Smart Watch',
+    price: 65000,
+    imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'
   },
   {
     id: 3,
-    name: "Desk Plant",
-    price: 6500,
-    image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500",
+    name: 'Camera',
+    price: 120000,
+    imageUrl: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500'
   },
   {
     id: 4,
-    name: "Notebook",
-    price: 5000,
-    image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=500",
+    name: 'Sneakers',
+    price: 75000,
+    imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500'
   },
   {
     id: 5,
-    name: "Headphones",
-    price: 25000,
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
-  },
-];
+    name: 'Backpack',
+    price: 38000,
+    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500'
+  }
+]
 
 function ShoppingCart() {
-  const [cartItems, setCartItems] = useState([]);
-  const [showCheckout, setShowCheckout] = useState(false);
-  const [orderPlaced, setOrderPlaced] = useState(false);
+  const [cartItems, setCartItems] = useState([])
 
-  const handleAddToCart = (product) => {
-    setCartItems((previousItems) => {
-      const existingItem = previousItems.find(
-        (item) => item.id === product.id
-      );
+  const addToCart = (product) => {
+    const existingItem = cartItems.find(item => item.id === product.id)
 
-      if (existingItem) {
-        return previousItems.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
+    if (existingItem) {
+      setCartItems(cartItems.map(item =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      ))
+    } else {
+      setCartItems([...cartItems, { ...product, quantity: 1 }])
+    }
+  }
 
-      return [...previousItems, { ...product, quantity: 1 }];
-    });
-  };
+  const increaseQuantity = (id) => {
+    setCartItems(cartItems.map(item =>
+      item.id === id
+        ? { ...item, quantity: item.quantity + 1 }
+        : item
+    ))
+  }
 
-  const handleUpdateQuantity = (id, amount) => {
-    setCartItems((previousItems) =>
-      previousItems
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity + amount }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
+  const decreaseQuantity = (id) => {
+    setCartItems(cartItems
+      .map(item =>
+        item.id === id
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
+      .filter(item => item.quantity > 0)
+    )
+  }
 
-  const handleRemove = (id) => {
-    setCartItems((previousItems) =>
-      previousItems.filter((item) => item.id !== id)
-    );
-  };
+  const removeItem = (id) => {
+    setCartItems(cartItems.filter(item => item.id !== id))
+  }
 
-  const handlePlaceOrder = () => {
-    setCartItems([]);
-    setShowCheckout(false);
-    setOrderPlaced(true);
-  };
+  const totalPrice = cartItems.reduce(
+    (total, item) => total + item.price * item.quantity, 0
+  )
 
   const totalItems = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+    (total, item) => total + item.quantity, 0
+  )
+
+  const formatPrice = (price) => `₩${price.toLocaleString('ko-KR')}`
 
   return (
-    <div className="shopping-cart-page">
+    <div className="shopping-page">
       <header className="shop-header">
         <div>
-          <h1>Little Market.</h1>
-          <p>Find something lovely for your everyday life.</p>
+          <p className="shop-label">ONLINE STORE</p>
+          <h1>Discover Our Products</h1>
+          <p>Find your favorite products and add them to your cart.</p>
         </div>
-
-        <div className="header-cart">
-          🛒 {totalItems} items
-        </div>
+        <div className="cart-count">🛍️ {totalItems} Items</div>
       </header>
 
-      <main className="shopping-layout">
-        <ProductList
-          products={products}
-          onAddToCart={handleAddToCart}
-        />
+      <div className="shopping-layout">
+        <section className="products-section">
+          <h2>Our Products</h2>
 
-        <CartSidebar
-          cartItems={cartItems}
-          onUpdateQuantity={handleUpdateQuantity}
-          onRemove={handleRemove}
-          onCheckout={() => setShowCheckout(true)}
-        />
-      </main>
+          <div className="product-grid">
+            {products.map(product => (
+              <article className="product-card" key={product.id}>
+                <img src={product.imageUrl} alt={product.name} />
 
-      {showCheckout && (
-        <Checkout
-          cartItems={cartItems}
-          onClose={() => setShowCheckout(false)}
-          onPlaceOrder={handlePlaceOrder}
-        />
-      )}
+                <div className="product-info">
+                  <h3>{product.name}</h3>
+                  <p>{formatPrice(product.price)}</p>
 
-      {orderPlaced && (
-        <div className="success-message">
-          <div className="success-card">
-            <h2>🎉 Order Placed!</h2>
-            <p>Thank you for shopping at Little Market.</p>
-            <button onClick={() => setOrderPlaced(false)}>
-              Continue Shopping
+                  <button
+                    className="add-button"
+                    onClick={() => addToCart(product)}
+                  >
+                    + Add to Cart
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <aside className="cart-panel">
+          <h2>Your Shopping Cart</h2>
+          <p className="cart-subtitle">
+            {totalItems} items in your cart
+          </p>
+
+          {cartItems.length === 0 ? (
+            <div className="empty-cart">
+              <span>🛒</span>
+              <h3>Your cart is empty</h3>
+              <p>Add some products to get started!</p>
+            </div>
+          ) : (
+            <div className="cart-items">
+              {cartItems.map(item => (
+                <div className="cart-item" key={item.id}>
+                  <img src={item.imageUrl} alt={item.name} />
+
+                  <div className="cart-item-info">
+                    <h3>{item.name}</h3>
+                    <p>{formatPrice(item.price)}</p>
+
+                    <div className="quantity-controls">
+                      <button onClick={() => decreaseQuantity(item.id)}>
+                        −
+                      </button>
+
+                      <span>{item.quantity}</span>
+
+                      <button onClick={() => increaseQuantity(item.id)}>
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    className="remove-button"
+                    onClick={() => removeItem(item.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="cart-total">
+            <div className="total-row">
+              <span>Total</span>
+              <strong>{formatPrice(totalPrice)}</strong>
+            </div>
+
+            <button
+              className="checkout-button"
+              disabled={cartItems.length === 0}
+              onClick={() => alert('Thank you for shopping!')}
+            >
+              Checkout →
             </button>
           </div>
-        </div>
-      )}
+        </aside>
+      </div>
     </div>
-  );
+  )
 }
 
-export default ShoppingCart;
+export default ShoppingCart
