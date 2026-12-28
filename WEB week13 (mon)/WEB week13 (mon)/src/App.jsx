@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import MultiStepRegistration from './MultiStepRegistration'
 import { useState } from 'react'
 import './App.css'
@@ -266,20 +267,19 @@ function StudentProfile() {
             </div>
           )}
         </section>
-            </div>
-
-
+      </div>
     </main>
   )
 }
+
 function App() {
   return (
-    <BrowserRouter basename="/WEB-PORGRAMMING/week13-mon">
+    <HashRouter>
       <Routes>
         <Route path="/" element={<StudentProfile />} />
         <Route path="/registration" element={<MultiStepRegistration />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
