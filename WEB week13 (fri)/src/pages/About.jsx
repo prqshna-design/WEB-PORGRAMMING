@@ -1,29 +1,35 @@
 
 function About() {
   return (
-    <section>
+    <section className="about-section">
+      <p className="welcome-text">GET TO KNOW ME ✦</p>
+
       <h1>About Me</h1>
 
-      <h2>Hello! I'm Prashna.</h2>
+      <div className="about-content">
+        <h2>Hello! I'm Prashna. ♡</h2>
 
-      <p>
-        I am a Computer Engineering student at Gachon University.
-      </p>
+        <p>
+          I am a Computer Engineering student at Gachon University.
+        </p>
 
-      <p>
-        I enjoy learning programming and exploring new
-        technologies. I am currently developing my skills
-        in web development and software engineering.
-      </p>
+        <p>
+          I enjoy learning programming and exploring new
+          technologies. I am currently developing my skills
+          in web development and software engineering.
+        </p>
+      </div>
 
-      <h2>My Skills</h2>
+      <div className="skills-section">
+        <h2>My Skills</h2>
 
-      <ul>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-        <li>React</li>
-      </ul>
+        <div className="skills-list">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>React</span>
+        </div>
+      </div>
     </section>
   )
 }

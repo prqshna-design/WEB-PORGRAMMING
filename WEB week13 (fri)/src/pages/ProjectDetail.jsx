@@ -8,20 +8,38 @@ function ProjectDetail() {
   const project = projects.find((item) => item.id === id)
 
   if (!project) {
-    return <h2>Project not found</h2>
+    return (
+      <section className="project-detail not-found">
+        <h1>Project Not Found ♡</h1>
+        <p>Sorry, we couldn't find the project you're looking for.</p>
+        <Link to="/projects" className="primary-btn">
+          Back to Projects
+        </Link>
+      </section>
+    )
   }
 
   return (
-    <section>
+    <section className="project-detail">
+      <p className="welcome-text">PROJECT DETAILS ✦</p>
+
       <h1>{project.title}</h1>
 
-      <p>{project.description}</p>
-
-      <p>
-        <strong>Technologies:</strong> {project.technologies}
+      <p className="detail-description">
+        {project.description}
       </p>
 
-      <Link to="/projects">Back to Projects</Link>
+      <div className="detail-card">
+        <h2>About This Project</h2>
+        <p>{project.details || project.description}</p>
+
+        <h2>Technologies Used</h2>
+        <p>{project.technologies}</p>
+      </div>
+
+      <Link to="/projects" className="secondary-btn">
+        ← Back to Projects
+      </Link>
     </section>
   )
 }

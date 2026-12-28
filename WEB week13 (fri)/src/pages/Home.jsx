@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom'
 function Home() {
   return (
     <section className="hero-section">
-      <p className="welcome-text">WELCOME TO MY PORTFOLIO</p>
+      <p className="welcome-text">WELCOME TO MY PORTFOLIO ✦</p>
 
-      <h1>Hi, I'm Prashna! ♡</h1>
+      <h1>
+        Hi, I'm <span>Prashna!</span> ♡
+      </h1>
 
       <h2>Computer Engineering Student</h2>
 
@@ -19,7 +21,7 @@ function Home() {
 
       <div className="hero-buttons">
         <Link to="/projects" className="primary-btn">
-          Explore My Projects
+          Explore My Projects →
         </Link>
 
         <Link to="/contact" className="secondary-btn">

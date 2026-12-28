@@ -3,26 +3,39 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 function Layout() {
   return (
-    <>
-      <nav>
-        <h2>My Portfolio</h2>
+    <div className="app">
+      <nav className="navbar">
+        <NavLink to="/" className="logo">
+          My Portfolio.
+        </NavLink>
 
-        <div>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/about">About</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
+        <div className="nav-links">
+          <NavLink to="/" end>
+            Home
+          </NavLink>
+
+          <NavLink to="/about">
+            About
+          </NavLink>
+
+          <NavLink to="/projects">
+            Projects
+          </NavLink>
+
+          <NavLink to="/contact">
+            Contact
+          </NavLink>
         </div>
       </nav>
 
-      <main>
+      <main className="main-content">
         <Outlet />
       </main>
 
-      <footer>
-        <p>© 2026 My Portfolio</p>
+      <footer className="footer">
+        <p>© 2026 My Portfolio. Built with React.</p>
       </footer>
-    </>
+    </div>
   )
 }
 
