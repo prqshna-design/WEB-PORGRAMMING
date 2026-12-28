@@ -47,12 +47,14 @@ a {
 
 .navbar nav {
   display: flex;
+  align-items: center;
   gap: 28px;
 }
 
 .navbar nav a {
   font-weight: 600;
   color: #746477;
+  text-decoration: none;
 }
 
 .navbar nav a.active,
@@ -271,6 +273,7 @@ main {
 .footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 25px 8%;
   background: white;
   border-top: 1px solid #f3dce9;
@@ -281,15 +284,163 @@ main {
 .footer a {
   color: #c45b91;
   font-weight: 600;
+  text-decoration: none;
 }
+
+/* WEEK 14 EXERCISES */
+
+.exercises-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 60px 25px;
+}
+
+.exercises-header {
+  text-align: center;
+  padding: 45px 20px;
+  background: linear-gradient(135deg, #fff0f7, #f1eaff);
+  border-radius: 22px;
+  margin-bottom: 35px;
+}
+
+.exercises-header > p:first-child {
+  color: #c45b91;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.exercises-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  color: #392d42;
+  margin: 15px 0;
+}
+
+.exercises-header > p:last-child {
+  color: #786d7d;
+  line-height: 1.7;
+}
+
+.exercise-navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.exercise-navigation a {
+  padding: 10px 20px;
+  background: white;
+  border: 1px solid #e8c4da;
+  border-radius: 25px;
+  color: #a34c80;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.exercise-navigation a:hover {
+  background: #c45b91;
+  color: white;
+}
+
+.exercise-card {
+  background: white;
+  border: 1px solid #f0dce9;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 25px 0;
+  box-shadow: 0 5px 20px rgba(150, 90, 130, 0.06);
+  scroll-margin-top: 25px;
+}
+
+.exercise-label {
+  color: #c45b91;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.exercise-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: #49344f;
+  font-size: 25px;
+}
+
+.exercise-card > p:not(.exercise-label) {
+  color: #786d7d;
+  line-height: 1.8;
+}
+
+.exercise-card pre,
+.exercise-result pre {
+  background: #30283a;
+  color: #fcecf5;
+  padding: 22px;
+  border-radius: 13px;
+  overflow-x: auto;
+  line-height: 1.7;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.exercise-note {
+  background: #fff2f8;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.exercise-result {
+  background: #fff8fc;
+  border: 1px solid #f0dce9;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 22px;
+}
+
+.exercise-result h3 {
+  color: #9d5482;
+}
+
+.exercise-result p {
+  color: #786d7d;
+  line-height: 1.7;
+}
+
+.exercise-result small {
+  color: #88778c;
+}
+
+.exercise-result button {
+  background: #c45b91;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 19px;
+  margin: 8px 8px 8px 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.exercise-result button:hover {
+  background: #a8477d;
+}
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 600px) {
   .navbar {
     padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
   }
 
   .navbar nav {
     gap: 14px;
+    flex-wrap: wrap;
     font-size: 13px;
   }
 
@@ -305,5 +456,22 @@ main {
     padding: 20px;
     gap: 15px;
     flex-wrap: wrap;
+  }
+
+  .exercises-page {
+    padding: 35px 16px;
+  }
+
+  .exercise-card {
+    padding: 20px;
+  }
+
+  .exercise-card h2 {
+    font-size: 21px;
+  }
+
+  .exercise-card pre {
+    font-size: 11px;
+    padding: 15px;
   }
 }
