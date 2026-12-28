@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,18 +46,11 @@
       line-height: 1.7;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
-    button,
-    input,
-    select {
-      font: inherit;
-    }
+    button, input, select { font: inherit; }
 
     /* NAVIGATION */
-
     .navbar {
       position: sticky;
       top: 0;
@@ -82,9 +75,7 @@
       letter-spacing: -1px;
     }
 
-    .logo span {
-      color: var(--purple);
-    }
+    .logo span { color: var(--purple); }
 
     .nav-links {
       display: flex;
@@ -102,9 +93,7 @@
       transition: color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--purple);
-    }
+    .nav-links a:hover { color: var(--purple); }
 
     .nav-contact {
       padding: 10px 17px;
@@ -119,7 +108,6 @@
     }
 
     /* HERO */
-
     .hero {
       position: relative;
       overflow: hidden;
@@ -231,7 +219,6 @@
     }
 
     /* HERO DECORATION */
-
     .hero-art {
       position: relative;
       min-height: 350px;
@@ -312,7 +299,6 @@
     }
 
     /* STATS */
-
     .stats {
       max-width: 850px;
       margin: 0 auto;
@@ -327,9 +313,7 @@
       border-right: 1px solid var(--border);
     }
 
-    .stat:last-child {
-      border-right: none;
-    }
+    .stat:last-child { border-right: none; }
 
     .stat strong {
       display: block;
@@ -347,16 +331,13 @@
     }
 
     /* MAIN CONTENT */
-
     main {
       max-width: 1300px;
       margin: auto;
       padding: 85px 7% 90px;
     }
 
-    section[id] {
-      scroll-margin-top: 100px;
-    }
+    section[id] { scroll-margin-top: 100px; }
 
     .section-heading {
       display: flex;
@@ -405,10 +386,7 @@
     }
 
     /* TEAM PROJECT */
-
-    .team-projects {
-      margin-bottom: 95px;
-    }
+    .team-projects { margin-bottom: 95px; }
 
     .project-grid {
       display: grid;
@@ -490,10 +468,7 @@
     }
 
     /* HOMEWORK TOOLBAR */
-
-    .homework-section {
-      margin-bottom: 90px;
-    }
+    .homework-section { margin-bottom: 90px; }
 
     .toolbar {
       display: flex;
@@ -531,7 +506,6 @@
     }
 
     /* HOMEWORK CARDS */
-
     .week-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -548,13 +522,8 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .week-card:nth-child(3n + 2) {
-      background: #f1eafd;
-    }
-
-    .week-card:nth-child(3n) {
-      background: #f7effa;
-    }
+    .week-card:nth-child(3n + 2) { background: #f1eafd; }
+    .week-card:nth-child(3n) { background: #f7effa; }
 
     .week-card:hover {
       transform: translateY(-5px);
@@ -650,7 +619,6 @@
     }
 
     /* ABOUT */
-
     .about {
       position: relative;
       overflow: hidden;
@@ -660,9 +628,7 @@
       border-radius: 10px;
     }
 
-    .about h2 {
-      font-size: 30px;
-    }
+    .about h2 { font-size: 30px; }
 
     .about p {
       position: relative;
@@ -684,7 +650,6 @@
     }
 
     /* FOOTER */
-
     footer {
       padding: 30px 7%;
       display: flex;
@@ -707,9 +672,7 @@
     }
 
     .footer-logo span,
-    footer strong {
-      color: var(--purple);
-    }
+    footer strong { color: var(--purple); }
 
     .back-top {
       color: var(--purple);
@@ -720,7 +683,6 @@
     }
 
     /* ACCESSIBILITY */
-
     a:focus-visible,
     button:focus-visible,
     input:focus-visible,
@@ -730,7 +692,6 @@
     }
 
     /* RESPONSIVE DESIGN */
-
     @media (max-width: 850px) {
       .hero {
         padding-left: 6%;
@@ -738,9 +699,7 @@
         gap: 20px;
       }
 
-      .hero-art {
-        transform: scale(0.85);
-      }
+      .hero-art { transform: scale(0.85); }
 
       main {
         padding-left: 5%;
@@ -754,17 +713,9 @@
         gap: 12px;
       }
 
-      .nav-links {
-        gap: 14px;
-      }
-
-      .nav-links a {
-        font-size: 9px;
-      }
-
-      .nav-contact {
-        display: none;
-      }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 9px; }
+      .nav-contact { display: none; }
 
       .hero {
         grid-template-columns: 1fr;
@@ -783,21 +734,11 @@
         margin-top: -10px;
       }
 
-      .stats {
-        margin: 0 5%;
-      }
+      .stats { margin: 0 5%; }
 
-      .stat {
-        padding: 20px 5px;
-      }
-
-      .stat strong {
-        font-size: 20px;
-      }
-
-      .stat span {
-        font-size: 8px;
-      }
+      .stat { padding: 20px 5px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 8px; }
 
       main {
         padding-top: 60px;
@@ -810,28 +751,18 @@
         gap: 8px;
       }
 
-      .section-side-note {
-        display: none;
-      }
+      .section-side-note { display: none; }
 
       .project-grid,
-      .week-grid {
-        grid-template-columns: 1fr;
-      }
+      .week-grid { grid-template-columns: 1fr; }
 
       .team-projects,
-      .homework-section {
-        margin-bottom: 70px;
-      }
+      .homework-section { margin-bottom: 70px; }
 
       .project-card,
-      .week-card {
-        padding: 24px;
-      }
+      .week-card { padding: 24px; }
 
-      .about {
-        padding: 32px 25px;
-      }
+      .about { padding: 32px 25px; }
 
       .about-decoration {
         right: 10px;
@@ -856,28 +787,14 @@
     }
 
     @media (max-width: 380px) {
-      .nav-links {
-        gap: 10px;
-      }
-
-      .nav-links a {
-        font-size: 8px;
-      }
-
-      .hero-note {
-        gap: 7px;
-        font-size: 8px;
-      }
-
-      .filter {
-        width: 100%;
-      }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 8px; }
+      .hero-note { gap: 7px; font-size: 8px; }
+      .filter { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
 
       *,
       *::before,
@@ -1056,8 +973,8 @@
           <option value="10">Week 10</option>
           <option value="11">Week 11</option>
           <option value="12">Week 12</option>
-<option value="13">Week 13</option>
-<option value="14">Week 14</option>
+          <option value="13">Week 13</option>
+          <option value="14">Week 14</option>
         </select>
       </div>
 
@@ -1298,57 +1215,52 @@
           ["Live Demo — React Portfolio Gallery", "dist/"]
         ]
       },
-      
-{
-  week: 12,
-  title: "Monday — React Shopping Cart",
-  description: "An interactive shopping cart built with React, featuring product cards, add and remove functionality, quantity controls, automatic price calculation, and a checkout summary.",
-  folder: "WEB week12 (mon)",
-  files: [
-    ["Live Demo — Shopping Cart", "https://prqshna-design.github.io/WEB-PORGRAMMING/week12-mon/"]
-  ]
-},
-
-    
-{
-  week: 13,
-  title: "Monday — React Registration Wizard",
-  description: "A React project featuring a Student Profile Editor and a three-step Registration Wizard with form validation and progress tracking.",
-  folder: "WEB week13 (mon)",
-  sourceFolder: "WEB week13 (mon)/WEB week13 (mon)",
-  files: [
-    ["Student Profile Editor", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/"],
-    ["Registration Wizard", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/#/registration"]
-  ]
-},
-      
-{
-  week: 13,
-  title: "Friday — React Router Portfolio",
-  description: "A React single-page portfolio built with React Router, featuring shared layouts, active navigation, dynamic project details, centralized project data, and a controlled contact form.",
-  folder: "WEB week13 (fri)",
-  files: [
-    ["Live Demo — React Router Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13/"]
-  ]
-},
-
+      {
+        week: 12,
+        title: "Monday — React Shopping Cart",
+        description: "An interactive shopping cart built with React, featuring product cards, add and remove functionality, quantity controls, automatic price calculation, and a checkout summary.",
+        folder: "WEB week12 (mon)",
+        files: [
+          ["Live Demo — Shopping Cart", "https://prqshna-design.github.io/WEB-PORGRAMMING/week12-mon/"]
+        ]
+      },
+      {
+        week: 13,
+        title: "Monday — React Registration Wizard",
+        description: "A React project featuring a Student Profile Editor and a three-step Registration Wizard with form validation and progress tracking.",
+        folder: "WEB week13 (mon)",
+        sourceFolder: "WEB week13 (mon)/WEB week13 (mon)",
+        files: [
+          ["Student Profile Editor", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/"],
+          ["Registration Wizard", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13-mon/#/registration"]
+        ]
+      },
+      {
+        week: 13,
+        title: "Friday — React Router Portfolio",
+        description: "A React single-page portfolio built with React Router, featuring shared layouts, active navigation, dynamic project details, centralized project data, and a controlled contact form.",
+        folder: "WEB week13 (fri)",
+        files: [
+          ["Live Demo — React Router Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week13/"]
+        ]
+      },
       {
         week: 14,
         title: "Monday — React GitHub API Portfolio",
         description: "A React portfolio using the GitHub API to display repositories, filter projects by programming language, view project details and recent commits, and fetch GitHub profile information.",
         folder: "WEB week14 (mon)",
         sourceFolder: "WEB week14 (mon)",
-      files: [
-  ["Live Demo — React GitHub API Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/"],
-  ["API Integration Exercises", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/#/exercises"]
-]
-      }
-            {
+        files: [
+          ["Live Demo — React GitHub API Portfolio", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/"],
+          ["API Integration Exercises", "https://prqshna-design.github.io/WEB-PORGRAMMING/week14/#/exercises"]
+        ]
+      },
+      {
         week: 14,
         title: "Friday — Node.js Server Systems Lab",
         description: "A Node.js project exploring HTTP servers, routing, file systems, asynchronous operations, JSON data handling, environment variables, and student grade calculations.",
         folder: "WEB week14 (fri)",
-          category: "Node.js Project",
+        category: "Node.js Project",
         files: [
           ["Live Demo — Node.js Server Lab", "index.html"]
         ]
@@ -1373,8 +1285,9 @@
 
       const count = document.createElement("span");
       count.className = "file-count";
-           count.textContent = item.category ||
+      count.textContent = item.category ||
         (item.week >= 11 ? "React Project" : item.files.length + " tasks");
+
       top.append(label, count);
 
       const title = document.createElement("h3");
@@ -1410,7 +1323,10 @@
 
       source.href =
         "https://github.com/prqshna-design/WEB-PORGRAMMING/tree/main/" +
-        (item.sourceFolder || item.folder).split("/").map(encodeURIComponent).join("/");
+        (item.sourceFolder || item.folder)
+          .split("/")
+          .map(encodeURIComponent)
+          .join("/");
 
       source.textContent = "View Source ↗";
       source.target = "_blank";
@@ -1466,3 +1382,4 @@
 
 </body>
 </html>
+```
