@@ -1,0 +1,34 @@
+
+name: Deploy Week 14 Friday
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'WEB week14 (fri)/**'
+      - '.github/workflows/week14-fri.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish Week 14 Friday
+        run: |
+          mkdir -p week14/fri
+          cp "WEB week14 (fri)/index.html" week14/fri/index.html
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add week14/fri/
+          git diff --cached --quiet || (git commit -m "Deploy Week 14 Friday" && git push)
