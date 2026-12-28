@@ -1,0 +1,47 @@
+
+name: Deploy Week 12 Monday
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "WEB week12 (mon)/**"
+      - ".github/workflows/deploy-week12-mon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: "WEB week12 (mon)"
+        run: npm ci
+
+      - name: Build React project
+        working-directory: "WEB week12 (mon)"
+        run: npm run build
+
+      - name: Publish website
+        run: |
+          mkdir -p week12-mon
+          cp -r "WEB week12 (mon)/dist/." week12-mon/
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add week12-mon/
+          git diff --cached --quiet || (git commit -m "Deploy Week 12 Monday website" && git push)
