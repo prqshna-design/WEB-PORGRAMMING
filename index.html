@@ -1355,10 +1355,12 @@
         const link = document.createElement("a");
         link.className = "task-link";
 
-        link.href = "./" +
-          encodeURIComponent(item.folder) +
-          "/" +
-          file[1].split("/").map(encodeURIComponent).join("/");
+      link.href = file[1].startsWith("http")
+  ? file[1]
+  : "./" +
+    encodeURIComponent(item.folder) +
+    "/" +
+    file[1].split("/").map(encodeURIComponent).join("/");
 
         link.textContent = file[0] + " ↗";
         link.target = "_blank";
