@@ -1,0 +1,1275 @@
+l
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prashna Rai's Week 14 Node.js Server Systems Lab.">
+  <meta name="theme-color" content="#fff4f8">
+  <title>Server Systems Lab | Prashna Rai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #e98baa;
+      --pink-dark: #cf6388;
+      --pink-light: #fff0f5;
+      --purple: #8b78bd;
+      --purple-light: #f1edff;
+      --ink: #342b40;
+      --muted: #82788d;
+      --white: #fff;
+      --border: #eee4ed;
+      --green: #488b71;
+      --shadow: 0 12px 35px rgba(105, 70, 100, .08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fffafd;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    .mono {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      color: var(--pink-dark);
+    }
+
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,250,253,.95);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0 5%;
+      backdrop-filter: blur(15px);
+    }
+
+    .brand { font-weight: 800; font-size: 17px; }
+    .brand span { color: var(--pink-dark); }
+
+    .nav-links { display: flex; gap: 27px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--pink-dark); }
+
+    .nav-button {
+      padding: 10px 17px;
+      background: var(--ink);
+      color: white;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .hero {
+      padding: 105px 0 85px;
+      background:
+        radial-gradient(circle at 85% 25%, #f5d8e8 0, transparent 29%),
+        radial-gradient(circle at 15% 80%, #e9e1ff 0, transparent 35%),
+        #fff6fa;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: 1.12;
+      margin: 20px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 em { color: var(--pink-dark); }
+    .hero p { color: var(--muted); max-width: 540px; font-size: 16px; }
+
+    .hero-actions { display: flex; gap: 13px; margin-top: 30px; flex-wrap: wrap; }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--pink-dark); color: white; }
+    .btn-secondary { background: white; color: var(--ink); border: 1px solid var(--border); }
+    .btn-small { padding: 8px 13px; font-size: 12px; }
+
+    .server-illustration {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .diagram-box {
+      flex: 1;
+      text-align: center;
+      padding: 18px 7px;
+      border-radius: 12px;
+      background: var(--pink-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .diagram-box.server { background: var(--purple-light); }
+    .diagram-arrow { color: var(--pink-dark); font-size: 20px; }
+
+    .diagram-note {
+      padding: 12px;
+      background: #f8f5fb;
+      border-radius: 8px;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 13px;
+      margin-top: 65px;
+      overflow: hidden;
+    }
+
+    .stat { padding: 22px; text-align: center; }
+    .stat + .stat { border-left: 1px solid var(--border); }
+    .stat strong { display: block; font-size: 25px; color: var(--pink-dark); }
+    .stat span { font-size: 11px; color: var(--muted); }
+
+    section { padding: 85px 0; }
+    .section-heading { margin-bottom: 35px; }
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 44px);
+      margin: 9px 0;
+    }
+    .section-heading p { color: var(--muted); max-width: 620px; font-size: 14px; }
+
+    .section-number { font-family: 'DM Mono', monospace; color: var(--pink-dark); font-size: 11px; }
+
+    .lab-section { background: #fff; }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .panel-heading h3 { font-size: 16px; }
+
+    .status {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #f1edff;
+      color: var(--purple);
+    }
+
+    .status.live { background: #e9f6ef; color: var(--green); }
+
+    .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fffafd;
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    input:focus, select:focus { border-color: var(--pink); }
+
+    .field { margin-bottom: 16px; }
+
+    .route-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+
+    .chip {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+    }
+
+    .chip:hover { background: var(--pink-light); border-color: var(--pink); }
+
+    .response {
+      background: #302b3b;
+      color: #f6eefa;
+      min-height: 220px;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: auto;
+    }
+
+    .response .response-muted { color: #b8aec6; }
+    .response .response-green { color: #a5e5c0; }
+
+    .log-list { margin-top: 20px; font-size: 12px; color: var(--muted); }
+    .log-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .log-item strong { color: var(--ink); margin-right: 8px; }
+
+    .notice {
+      background: var(--purple-light);
+      color: #62537f;
+      border-radius: 9px;
+      padding: 15px;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 25px; }
+    .how-card { background: #fff8fb; border: 1px solid var(--border); border-radius: 11px; padding: 18px; }
+    .how-card strong { display: block; font-size: 24px; color: var(--pink-dark); }
+    .how-card span { font-size: 12px; color: var(--muted); }
+
+    .grade-section { background: #fff6fa; }
+
+    .grade-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 25px; }
+    .grade-stat { background: white; padding: 20px; border: 1px solid var(--border); border-radius: 11px; }
+    .grade-stat strong { display: block; font-size: 27px; color: var(--pink-dark); }
+    .grade-stat span { color: var(--muted); font-size: 11px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th { text-align: left; font-size: 11px; color: var(--muted); padding: 12px 9px; background: #fff8fb; }
+    td { padding: 11px 9px; border-bottom: 1px solid var(--border); font-size: 12px; }
+    td input { padding: 8px; min-width: 65px; font-size: 12px; }
+    td .name-input { min-width: 140px; }
+
+    .grade-letter {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 800;
+    }
+
+    .grade-A { background: #e7f5ec; color: #43835f; }
+    .grade-F { background: #fff0f0; color: #c45b6b; }
+
+    .delete-btn { background: none; border: none; color: #c45b6b; font-size: 18px; }
+
+    .grade-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; }
+    .grade-bottom h3 { font-size: 14px; margin-bottom: 15px; }
+
+    .distribution-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 12px; }
+    .distribution-bar { flex: 1; height: 8px; background: #f1eaf0; border-radius: 10px; overflow: hidden; }
+    .distribution-fill { height: 100%; background: var(--pink); border-radius: 10px; }
+
+    .scale-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    .scale-item { text-align: center; background: #fff8fb; padding: 12px 5px; border-radius: 8px; }
+    .scale-item strong { display: block; font-size: 19px; color: var(--pink-dark); }
+    .scale-item span { font-size: 10px; color: var(--muted); }
+
+    .workshop-section { background: white; }
+    .exercise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+
+    .exercise-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .exercise-top { padding: 21px; }
+    .exercise-id { font-family: 'DM Mono', monospace; color: var(--pink-dark); font-size: 11px; }
+    .exercise-card h3 { font-size: 18px; margin: 8px 0; }
+    .exercise-card p { color: var(--muted); font-size: 13px; }
+    .exercise-card pre { background: #302b3b; color: #f5eaf3; padding: 18px; overflow-x: auto; font: 11px/1.7 'DM Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .exercise-footer { padding: 15px 21px; background: #fff8fb; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .exercise-footer span { font: 10px 'DM Mono', monospace; color: var(--muted); }
+    details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--pink-dark); }
+
+    .terminal-box { background: #302b3b; color: #e9e0ee; padding: 20px; border-radius: 10px; margin-top: 15px; font: 11px/1.8 'DM Mono', monospace; overflow-x: auto; }
+    .terminal-box strong { color: #a5e5c0; }
+
+    footer { background: #302b3b; color: white; padding: 35px 0; }
+    .footer-content { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    footer p { color: #b9afc1; font-size: 12px; }
+
+    @media(max-width: 800px) {
+      .hero-grid, .request-grid, .grade-bottom { grid-template-columns: 1fr; }
+      .how-grid, .grade-stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media(max-width: 550px) {
+      section { padding: 60px 0; }
+      .hero { padding: 70px 0; }
+      .hero h1 { font-size: 46px; }
+      .exercise-grid { grid-template-columns: 1fr; }
+      .stats { margin-top: 40px; }
+      .stat { padding: 15px 7px; }
+      .stat strong { font-size: 20px; }
+      .how-grid { grid-template-columns: repeat(2, 1fr); }
+      .grade-stats { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="brand">PRA<span>.</span> / SERVER LAB</a>
+
+    <div class="nav-links">
+      <a href="#request">Request lab</a>
+      <a href="#grades">Grade studio</a>
+      <a href="#workshop">Practice workshop</a>
+    </div>
+
+    <a class="nav-button" href="#request">Enter the lab ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="mono">WEB PROGRAMMING · FIELD STUDY 14.2</div>
+          <h1>JavaScript<br>steps <em>outside</em><br>the browser.</h1>
+          <p>
+            A hands-on notebook exploring the other side of the request:
+            Node.js, files, routes, and the data that moves between them.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#request" class="btn btn-primary">Enter the lab ↗</a>
+            <a href="#workshop" class="btn btn-secondary">Explore exercises ↓</a>
+          </div>
+        </div>
+
+        <div class="server-illustration">
+          <div class="mono">LAB NOTE / 014.2</div>
+          <div class="diagram">
+            <div class="diagram-box">BROWSER<br><small>request</small></div>
+            <div class="diagram-arrow">↔</div>
+            <div class="diagram-box server">HTTP<br><small>SERVER</small></div>
+          </div>
+          <div class="diagram-note">↳ students.json · fs · routes.js</div>
+          <div class="diagram-note" style="margin-top:10px">NODE.JS / SERVER-SIDE JAVASCRIPT</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>03</strong><span>INTERACTIVE STUDIES</span></div>
+        <div class="stat"><strong>04</strong><span>PRACTICE EXERCISES</span></div>
+        <div class="stat"><strong>01</strong><span>NODE.JS SERVER</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- REQUEST LAB -->
+  <section class="lab-section" id="request">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-number">01 / REQUEST LAB</div>
+        <h2>A server is a conversation.</h2>
+        <p>Choose a route, send an HTTP method, and inspect the response. Begin with browser simulation or connect to your local Node.js server.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Request bench</h3>
+          <span class="status" id="modeStatus">SIMULATED</span>
+        </div>
+
+        <div class="request-grid">
+          <div>
+            <div class="field">
+              <label class="field-label" for="method">HTTP Method</label>
+              <select id="method">
+                <option>GET</option>
+                <option>POST</option>
+                <option>PUT</option>
+                <option>DELETE</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="path">Path or URL</label>
+              <input id="path" value="/time?source=lab">
+            </div>
+
+            <button class="btn btn-primary" id="sendBtn">Send request ↗</button>
+
+            <div class="mono" style="margin-top:25px">TRY A ROUTE</div>
+            <div class="route-chips">
+              <button class="chip" data-path="/">GET /</button>
+              <button class="chip" data-path="/time">GET /time</button>
+              <button class="chip" data-path="/data">GET /data</button>
+              <button class="chip" data-path="/unknown">GET /unknown</button>
+              <button class="chip" data-method="POST" data-path="/time">POST /time</button>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="serverAddress">Local server address</label>
+              <input id="serverAddress" value="http://localhost:3000">
+            </div>
+
+            <button class="btn btn-secondary btn-small" id="localBtn">Use local server</button>
+            <button class="btn btn-secondary btn-small" id="simulationBtn">Use simulation</button>
+
+            <div class="notice">
+              Published GitHub Pages cannot run Node.js. Simulation demonstrates
+              the expected routes. Local mode sends real HTTP requests to your
+              running server.
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-heading">
+              <h3>Response inspector</h3>
+              <span class="status" id="responseStatus">READY</span>
+            </div>
+
+            <div class="response" id="response">
+<span class="response-muted">Ready when you are.</span>
+
+Choose a route and send your request.
+            </div>
+
+            <div class="mono" style="margin-top:20px">RESPONSE DETAILS</div>
+            <div class="log-list" id="responseDetails">
+              Browser simulator · no server required
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-heading" style="margin-top:35px">
+          <h3>Session log</h3>
+          <button class="btn btn-secondary btn-small" id="clearLog">Clear history</button>
+        </div>
+        <div id="history" class="log-list">Requests from this visit will appear here.</div>
+      </div>
+
+      <div class="section-heading" style="margin-top:65px;margin-bottom:20px">
+        <div class="mono">UNDER THE HOOD</div>
+        <h2 style="font-size:30px">One listener. Many paths.</h2>
+        <p>http.createServer() creates a listener. The handler reads the request method and URL, then sends the appropriate response.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-card"><strong>200</strong><span>Request handled successfully</span></div>
+        <div class="how-card"><strong>404</strong><span>Requested route not found</span></div>
+        <div class="how-card"><strong>405</strong><span>Method not supported</span></div>
+        <div class="how-card"><strong>500</strong><span>Server could not read data</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADE STUDIO -->
+  <section class="grade-section" id="grades">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-number">02 / GRADE STUDIO</div>
+        <h2>A small study in averages.</h2>
+        <p>Edit the working roster. Averages, letter grades, and class statistics recalculate automatically. Download the current valid roster as JSON.</p>
+      </div>
+
+      <div class="grade-stats">
+        <div class="grade-stat"><strong id="totalStudents">5</strong><span>TOTAL STUDENTS</span></div>
+        <div class="grade-stat"><strong id="classAverage">72.1</strong><span>CLASS AVERAGE</span></div>
+        <div class="grade-stat"><strong id="passingCount">4</strong><span>PASSING</span></div>
+        <div class="grade-stat"><strong id="failingCount">1</strong><span>NEEDS SUPPORT</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Live roster</h3>
+            <span class="mono">THREE SCORES PER STUDENT · 0–100 POINTS</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary btn-small" id="addStudent">＋ Add student</button>
+            <button class="btn btn-secondary btn-small" id="resetRoster">Reset sample</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Score 1</th>
+                <th>Score 2</th>
+                <th>Score 3</th>
+                <th>Average</th>
+                <th>Grade</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grade-bottom">
+        <div class="panel">
+          <h3>Class snapshot · Grade distribution</h3>
+          <div id="distribution"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Calculated results · Roster summary</h3>
+          <div class="table-wrap">
+            <table style="min-width:260px">
+              <thead><tr><th>Student</th><th>Average</th><th>Grade</th></tr></thead>
+              <tbody id="summaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <h3 style="margin-bottom:17px">Take your data</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:17px">
+          Downloads use your current valid roster in this browser.
+          They do not modify files on the Node.js server.
+        </p>
+        <button class="btn btn-primary" id="downloadStudents">Download students.json ↓</button>
+        <button class="btn btn-secondary" id="downloadGrades">Download grades.json ↓</button>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <div class="mono">GRADE SCALE</div>
+        <h3 style="margin:8px 0 18px">Three scores. One average.</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:20px">
+          Average = (score 1 + score 2 + score 3) ÷ 3.
+          A student passes with a D or above.
+        </p>
+        <div class="scale-grid">
+          <div class="scale-item"><strong>A</strong><span>90 and above</span></div>
+          <div class="scale-item"><strong>B</strong><span>80–89.9</span></div>
+          <div class="scale-item"><strong>C</strong><span>70–79.9</span></div>
+          <div class="scale-item"><strong>D</strong><span>60–69.9</span></div>
+          <div class="scale-item"><strong>F</strong><span>Below 60</span></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <div class="mono">REAL NODE.JS RUN · SAMPLE DATA</div>
+        <h3 style="margin:10px 0">Terminal report</h3>
+        <div class="terminal-box" id="terminalReport">
+$ npm run grades
+
+<strong>STUDENT GRADE RESULTS</strong>
+------------------------------
+Prashna Rai: Average 73, Grade C
+Minji Kim: Average 90, Grade A
+Aarav Sharma: Average 81.3, Grade B
+Jiwoo Lee: Average 64, Grade D
+Daniel Park: Average 52, Grade F
+------------------------------
+Class average: 72.06
+Passing students: 4
+Total students: 5
+
+Report saved to grades.json
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px">
+          This is a recorded example of the local Node.js script, not a live terminal.
+          The real script reads students.json and writes grades.json.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOP -->
+  <section class="workshop-section" id="workshop">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-number">03 / PRACTICE WORKSHOP</div>
+        <h2>Four scripts. Four ideas.</h2>
+        <p>Explore the concepts behind each exercise, inspect the actual source code, and run the scripts locally using Node.js.</p>
+      </div>
+
+      <div class="exercise-grid">
+
+        <article class="exercise-card">
+          <div class="exercise-top">
+            <div class="exercise-id">EX 01 · FILESYSTEM · ORDER OF EXECUTION</div>
+            <h3>Sync vs async file reading</h3>
+            <p>Observe how synchronous work finishes before the next line, while asynchronous file reading completes later without blocking that line.</p>
+            <div class="notice"><strong>What to notice:</strong> readFileSync() returns contents immediately. readFile() uses a callback, allowing Node.js to continue while the file operation is pending.</div>
+          </div>
+          <div class="exercise-footer">
+            <span>npm run exercise:1</span>
+            <span>LOCAL NODE.JS</span>
+          </div>
+          <div style="padding:18px">
+            <details>
+              <summary>Read the actual source · exercise1.js</summary>
+              <pre>import { readFileSync, readFile } from 'node:fs';
+
+const studentsPath = new URL('../students.json', import.meta.url);
+
+const syncData = readFileSync(studentsPath, 'utf-8');
+const syncStudents = JSON.parse(syncData);
+
+console.log(`1. Sync read finished: ${syncStudents.length} students`);
+
+readFile(studentsPath, 'utf-8', (error, data) => {
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const students = JSON.parse(data);
+  console.log(`3. Async read finished: ${students[0].name} is first`);
+});
+
+console.log('2. This line ran while the async read was still going');</pre>
+            </details>
+            <div class="terminal-box">1. Sync read finished: 5 students
+2. This line ran while the async read was still going
+3. Async read finished: Prashna Rai is first</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="exercise-top">
+            <div class="exercise-id">EX 02 · COMMONJS · MODULE BOUNDARIES</div>
+            <h3>module.exports and exports</h3>
+            <p>Compare adding named properties to the exports object with replacing module.exports with a function.</p>
+            <div class="notice"><strong>What to notice:</strong> student.cjs exports an object. greet.cjs exports a function, so require() returns a callable function.</div>
+          </div>
+          <div class="exercise-footer">
+            <span>npm run exercise:2</span>
+            <span>LOCAL NODE.JS</span>
+          </div>
+          <div style="padding:18px">
+            <details>
+              <summary>Read the actual source · exercise2.js</summary>
+              <pre>import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+
+const student = require('./student.cjs');
+const greet = require('./greet.cjs');
+
+console.log(greet(student.name));
+console.log(student.describe());
+console.log('student exports:', Object.keys(student).join(', '));
+console.log('greet is a function:', typeof greet === 'function');</pre>
+            </details>
+            <div class="terminal-box">Hello, Prashna Rai!
+Prashna Rai studies Web Programming
+student exports: name, course, describe
+greet is a function: true</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="exercise-top">
+            <div class="exercise-id">EX 03 · FILESYSTEM · DIRECTORY ENTRIES</div>
+            <h3>List files with their sizes</h3>
+            <p>Read a directory, keep only regular files, and measure their sizes in bytes.</p>
+            <div class="notice"><strong>What to notice:</strong> readdir() returns directory entries. stat() measures each entry, while isFile() prevents folders from being listed as files.</div>
+          </div>
+          <div class="exercise-footer">
+            <span>npm run exercise:3</span>
+            <span>LOCAL NODE.JS</span>
+          </div>
+          <div style="padding:18px">
+            <details>
+              <summary>Read the actual source · exercise3.js</summary>
+              <pre>import { readdir, stat } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const folderPath = fileURLToPath(new URL('../', import.meta.url));
+
+async function listFiles() {
+  try {
+    const entries = await readdir(folderPath);
+
+    console.log('FILES IN SERVER FOLDER');
+
+    for (const entry of entries) {
+      const filePath = join(folderPath, entry);
+      const details = await stat(filePath);
+
+      if (details.isFile()) {
+        console.log(`${entry}: ${details.size} bytes`);
+      }
+    }
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+listFiles();</pre>
+            </details>
+            <div class="terminal-box">FILES IN SERVER FOLDER
+------------------------------
+.env: ... bytes
+package.json: ... bytes
+routes.js: ... bytes
+students.json: ... bytes
+File sizes depend on the current contents.</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="exercise-top">
+            <div class="exercise-id">EX 04 · FILESYSTEM · SAFE PARSING</div>
+            <h3>Read JSON safely</h3>
+            <p>Handle a valid file, a missing path, and malformed JSON without letting one failure crash the exercise.</p>
+            <div class="notice"><strong>What to notice:</strong> ENOENT identifies a missing file, while SyntaxError identifies invalid JSON.</div>
+          </div>
+          <div class="exercise-footer">
+            <span>npm run exercise:4</span>
+            <span>LOCAL NODE.JS</span>
+          </div>
+          <div style="padding:18px">
+            <details>
+              <summary>Read the actual source · exercise4.js</summary>
+              <pre>import { readFile, writeFile } from 'node:fs/promises';
+
+async function safeReadJSON(filename) {
+  try {
+    const content = await readFile(
+      new URL(`../${filename}`, import.meta.url),
+      'utf-8'
+    );
+    return JSON.parse(content);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      throw new Error(`file not found: ${filename}`);
+    }
+    if (error instanceof SyntaxError) {
+      throw new Error('invalid JSON (SyntaxError)');
+    }
+    throw error;
+  }
+}
+
+async function main() {
+  await writeFile(
+    new URL('../broken.json', import.meta.url),
+    '{ invalid JSON }',
+    'utf-8'
+  );
+
+  for (const filename of ['students.json', 'missing.json', 'broken.json']) {
+    try {
+      const data = await safeReadJSON(filename);
+      console.log(`${filename} ok, ${data.length} items`);
+    } catch (error) {
+      console.log(`${filename} failed: ${error.message}`);
+    }
+  }
+}
+
+main();</pre>
+            </details>
+            <div class="terminal-box">students.json ok, 5 items
+missing.json failed: file not found: missing.json
+broken.json failed: invalid JSON (SyntaxError)</div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="notice" style="margin-top:30px">
+        <strong>Run locally:</strong> Open the server folder in your terminal.
+        Use npm start to run the HTTP server, npm run grades to generate the grade report,
+        and npm run exercise:1 through npm run exercise:4 to run the practice scripts.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <div style="font-weight:800;font-size:16px">SERVER SYSTEMS LAB <span style="color:#e98baa">♡</span></div>
+        <p>Week 14 Friday · Node.js and Server-Side JavaScript</p>
+      </div>
+      <p>Designed and developed by Prashna Rai · Web Programming</p>
+    </div>
+  </footer>
+
+  <script>
+    // ------------------------------
+    // REQUEST LAB
+    // ------------------------------
+
+    let localMode = false;
+    let requestHistory = [];
+
+    const methodInput = document.getElementById('method');
+    const pathInput = document.getElementById('path');
+    const responseBox = document.getElementById('response');
+    const responseStatus = document.getElementById('responseStatus');
+    const responseDetails = document.getElementById('responseDetails');
+    const historyBox = document.getElementById('history');
+    const modeStatus = document.getElementById('modeStatus');
+
+    const sampleStudents = [
+      { id: 1, name: 'Prashna Rai', scores: [74, 68, 77] },
+      { id: 2, name: 'Minji Kim', scores: [90, 85, 95] },
+      { id: 3, name: 'Aarav Sharma', scores: [82, 78, 84] },
+      { id: 4, name: 'Jiwoo Lee', scores: [61, 64, 67] },
+      { id: 5, name: 'Daniel Park', scores: [49, 55, 52] }
+    ];
+
+    function showResponse(status, data, type, duration, error = false) {
+      responseStatus.textContent = status;
+      responseStatus.className = 'status ' + (status === 200 ? 'live' : '');
+
+      responseBox.textContent = typeof data === 'string'
+        ? data
+        : JSON.stringify(data, null, 2);
+
+      responseDetails.textContent =
+        `HTTP ${status} · ${type} · ${duration} ms`;
+    }
+
+    function simulateRequest(method, path) {
+      const url = new URL(path, 'http://localhost:3000');
+      const pathname = url.pathname;
+
+      if (method !== 'GET') {
+        return {
+          status: 405,
+          type: 'application/json',
+          body: {
+            error: 'Method Not Allowed',
+            message: 'Only GET requests are supported.'
+          }
+        };
+      }
+
+      if (pathname === '/') {
+        return {
+          status: 200,
+          type: 'text/plain',
+          body: 'Welcome to my Node.js Server Systems Lab!'
+        };
+      }
+
+      if (pathname === '/time') {
+        return {
+          status: 200,
+          type: 'application/json',
+          body: {
+            message: 'Current server time',
+            time: new Date().toISOString()
+          }
+        };
+      }
+
+      if (pathname === '/data') {
+        return {
+          status: 200,
+          type: 'application/json',
+          body: sampleStudents
+        };
+      }
+
+      return {
+        status: 404,
+        type: 'application/json',
+        body: {
+          error: 'Not Found',
+          message: `The route ${pathname} does not exist.`
+        }
+      };
+    }
+
+    async function sendRequest() {
+      const method = methodInput.value;
+      const path = pathInput.value.trim() || '/';
+      const start = performance.now();
+
+      responseBox.textContent = 'Sending request...';
+
+      try {
+        let result;
+
+        if (localMode) {
+          const base = document.getElementById('serverAddress').value.trim();
+          const url = new URL(path, base);
+
+          const response = await fetch(url, { method });
+          const type = response.headers.get('content-type') || 'unknown';
+          const data = type.includes('application/json')
+            ? await response.json()
+            : await response.text();
+
+          result = {
+            status: response.status,
+            type,
+            body: data
+          };
+        } else {
+          result = simulateRequest(method, path);
+        }
+
+        const duration = (performance.now() - start).toFixed(1);
+
+        showResponse(result.status, result.body, result.type, duration);
+
+        requestHistory.unshift({
+          method,
+          path,
+          status: result.status,
+          time: new Date().toLocaleTimeString()
+        });
+
+        renderHistory();
+
+      } catch (error) {
+        showResponse(
+          'ERROR',
+          {
+            message: error.message,
+            help: 'Make sure your Node.js server is running at the selected address.'
+          },
+          'Connection error',
+          (performance.now() - start).toFixed(1)
+        );
+      }
+    }
+
+    function renderHistory() {
+      historyBox.innerHTML = '';
+
+      if (!requestHistory.length) {
+        historyBox.textContent = 'Requests from this visit will appear here.';
+        return;
+      }
+
+      requestHistory.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'log-item';
+
+        const strong = document.createElement('strong');
+        strong.textContent = `${item.method} ${item.path}`;
+
+        const span = document.createElement('span');
+        span.textContent = `HTTP ${item.status} · ${item.time}`;
+
+        div.append(strong, span);
+        historyBox.appendChild(div);
+      });
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', sendRequest);
+
+    document.querySelectorAll('.chip').forEach(button => {
+      button.addEventListener('click', () => {
+        pathInput.value = button.dataset.path;
+        if (button.dataset.method) {
+          methodInput.value = button.dataset.method;
+        } else {
+          methodInput.value = 'GET';
+        }
+        sendRequest();
+      });
+    });
+
+    document.getElementById('localBtn').addEventListener('click', () => {
+      localMode = true;
+      modeStatus.textContent = 'LOCAL SERVER';
+      modeStatus.className = 'status live';
+      responseBox.textContent = 'Local mode selected. Send a request to contact your running Node.js server.';
+    });
+
+    document.getElementById('simulationBtn').addEventListener('click', () => {
+      localMode = false;
+      modeStatus.textContent = 'SIMULATED';
+      modeStatus.className = 'status';
+      responseBox.textContent = 'Simulation mode selected. No local server is required.';
+    });
+
+    document.getElementById('clearLog').addEventListener('click', () => {
+      requestHistory = [];
+      renderHistory();
+    });
+
+    // ------------------------------
+    // GRADE STUDIO
+    // ------------------------------
+
+    let roster = structuredClone(sampleStudents);
+
+    function isValidScore(score) {
+      return Number.isFinite(score) && score >= 0 && score <= 100;
+    }
+
+    function calculateGrade(average) {
+      if (average >= 90) return 'A';
+      if (average >= 80) return 'B';
+      if (average >= 70) return 'C';
+      if (average >= 60) return 'D';
+      return 'F';
+    }
+
+    function getResults() {
+      return roster.map(student => {
+        const valid = Array.isArray(student.scores) &&
+          student.scores.length === 3 &&
+          student.scores.every(isValidScore);
+
+        if (!valid) {
+          return { ...student, average: null, grade: 'Invalid' };
+        }
+
+        const average = student.scores.reduce((sum, score) => sum + score, 0) / 3;
+
+        return {
+          ...student,
+          average: Number(average.toFixed(1)),
+          grade: calculateGrade(average)
+        };
+      });
+    }
+
+    function renderGrades() {
+      const results = getResults();
+      const valid = results.filter(student => student.average !== null);
+      const body = document.getElementById('rosterBody');
+      const summary = document.getElementById('summaryBody');
+
+      body.innerHTML = '';
+      summary.innerHTML = '';
+
+      results.forEach((student, index) => {
+        const tr = document.createElement('tr');
+
+        const nameCell = document.createElement('td');
+        const name = document.createElement('input');
+        name.className = 'name-input';
+        name.value = student.name;
+        name.setAttribute('aria-label', 'Student name');
+
+        name.addEventListener('input', event => {
+          roster[index].name = event.target.value;
+          renderSummaryOnly();
+        });
+
+        nameCell.appendChild(name);
+        tr.appendChild(nameCell);
+
+        student.scores.forEach((score, scoreIndex) => {
+          const td = document.createElement('td');
+          const input = document.createElement('input');
+
+          input.type = 'number';
+          input.min = '0';
+          input.max = '100';
+          input.value = score;
+          input.setAttribute('aria-label', `Score ${scoreIndex + 1} for ${student.name}`);
+
+          input.addEventListener('input', event => {
+            const value = event.target.value;
+            roster[index].scores[scoreIndex] =
+              value === '' ? null : Number(value);
+            renderGrades();
+          });
+
+          td.appendChild(input);
+          tr.appendChild(td);
+        });
+
+        const avg = document.createElement('td');
+        avg.textContent = student.average === null ? 'Invalid' : student.average.toFixed(1);
+        tr.appendChild(avg);
+
+        const grade = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = `grade-letter grade-${student.grade}`;
+        badge.textContent = student.grade;
+        grade.appendChild(badge);
+        tr.appendChild(grade);
+
+        const action = document.createElement('td');
+        const remove = document.createElement('button');
+        remove.className = 'delete-btn';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', 'Remove student');
+        remove.addEventListener('click', () => {
+          roster.splice(index, 1);
+          renderGrades();
+        });
+        action.appendChild(remove);
+        tr.appendChild(action);
+
+        body.appendChild(tr);
+
+        const resultRow = document.createElement('tr');
+        [student.name, student.average === null ? 'Invalid' : student.average.toFixed(1), student.grade]
+          .forEach(value => {
+            const td = document.createElement('td');
+            td.textContent = value;
+            resultRow.appendChild(td);
+          });
+
+        summary.appendChild(resultRow);
+      });
+
+      document.getElementById('totalStudents').textContent = roster.length;
+
+      const classAverage = valid.length
+        ? valid.reduce((sum, student) => sum + student.average, 0) / valid.length
+        : 0;
+
+      document.getElementById('classAverage').textContent = classAverage.toFixed(1);
+      document.getElementById('passingCount').textContent =
+        valid.filter(student => student.grade !== 'F').length;
+      document.getElementById('failingCount').textContent =
+        valid.filter(student => student.grade === 'F').length;
+
+      const distribution = document.getElementById('distribution');
+      distribution.innerHTML = '';
+
+      ['A', 'B', 'C', 'D', 'F'].forEach(letter => {
+        const count = valid.filter(student => student.grade === letter).length;
+        const percentage = valid.length ? (count / valid.length) * 100 : 0;
+
+        const row = document.createElement('div');
+        row.className = 'distribution-row';
+
+        const label = document.createElement('strong');
+        label.textContent = letter;
+
+        const bar = document.createElement('div');
+        bar.className = 'distribution-bar';
+
+        const fill = document.createElement('div');
+        fill.className = 'distribution-fill';
+        fill.style.width = `${percentage}%`;
+
+        bar.appendChild(fill);
+
+        const number = document.createElement('span');
+        number.textContent = count;
+
+        row.append(label, bar, number);
+        distribution.appendChild(row);
+      });
+    }
+
+    function renderSummaryOnly() {
+      const summary = document.getElementById('summaryBody');
+      const results = getResults();
+      summary.innerHTML = '';
+
+      results.forEach(student => {
+        const tr = document.createElement('tr');
+        [student.name, student.average === null ? 'Invalid' : student.average.toFixed(1), student.grade]
+          .forEach(value => {
+            const td = document.createElement('td');
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+        summary.appendChild(tr);
+      });
+    }
+
+    function downloadJSON(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: 'application/json'
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('addStudent').addEventListener('click', () => {
+      roster.push({
+        id: Date.now(),
+        name: 'New Student',
+        scores: [0, 0, 0]
+      });
+      renderGrades();
+    });
+
+    document.getElementById('resetRoster').addEventListener('click', () => {
+      roster = structuredClone(sampleStudents);
+      renderGrades();
+    });
+
+    document.getElementById('downloadStudents').addEventListener('click', () => {
+      const valid = roster.filter(student =>
+        student.scores.length === 3 && student.scores.every(isValidScore)
+      );
+      downloadJSON('students.json', valid);
+    });
+
+    document.getElementById('downloadGrades').addEventListener('click', () => {
+      downloadJSON('grades.json', getResults());
+    });
+
+    renderGrades();
+  </script>
+
+</body>
+</html>
