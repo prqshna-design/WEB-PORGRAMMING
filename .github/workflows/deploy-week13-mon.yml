@@ -14,29 +14,34 @@ permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies and build
+      - name: Install dependencies
         working-directory: "WEB week13 (mon)/WEB week13 (mon)"
-        run: |
-          npm install
-          npm run build
+        run: npm ci
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: main
-          publish_dir: "WEB week13 (mon)/WEB week13 (mon)/dist"
-          destination_dir: "week13-mon"
-          keep_files: true
+      - name: Build React project
+        working-directory: "WEB week13 (mon)/WEB week13 (mon)"
+        run: npm run build
+
+      - name: Publish website
+        run: |
+          mkdir -p week13-mon
+          cp -r "WEB week13 (mon)/WEB week13 (mon)/dist/." week13-mon/
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add week13-mon/
+          git diff --cached --quiet || (git commit -m "Deploy Week 13 Monday website" && git push)
