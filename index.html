@@ -1373,10 +1373,8 @@
 
       const count = document.createElement("span");
       count.className = "file-count";
-      count.textContent = item.week >= 11
-        ? "React Project"
-        : item.files.length + " tasks";
-
+           count.textContent = item.category ||
+        (item.week >= 11 ? "React Project" : item.files.length + " tasks");
       top.append(label, count);
 
       const title = document.createElement("h3");
