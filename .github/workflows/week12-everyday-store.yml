@@ -7,7 +7,7 @@ on:
       - main
     paths:
       - 'WEB week12 (fri)/**'
-      - '.github/workflows/week12-friday.yml'
+    - '.github/workflows/week12-everyday-store.yml'
   workflow_dispatch:
 
 permissions:
