@@ -1,0 +1,151 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #faf7ff;
+  color: #393047;
+  line-height: 1.7;
+}
+
+header {
+  background: linear-gradient(135deg, #e9dafa, #f8dce9);
+  padding: 75px 20px;
+  text-align: center;
+}
+
+header .eyebrow {
+  color: #80649a;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+header h1 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+header h2 {
+  font-size: 21px;
+  font-weight: 500;
+  color: #745b88;
+}
+
+header p:last-child {
+  margin-top: 15px;
+  color: #806f8d;
+}
+
+main {
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 0 22px;
+}
+
+section {
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 25px rgba(75, 49, 80, 0.06);
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-number {
+  color: #b18acb;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #8060a4;
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.section-heading p {
+  color: #897e91;
+}
+
+.card {
+  border: 1px solid #eee4f6;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 15px 0;
+  background: #fdfbff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(100, 70, 130, 0.09);
+}
+
+h3 {
+  color: #59446f;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #9a6bb1;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.badge {
+  display: inline-block;
+  background: #eee3fa;
+  color: #74549a;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 8px 5px 0 0;
+}
+
+.in {
+  background: #e5f4eb;
+  color: #528b70;
+}
+
+.out {
+  background: #fbe5eb;
+  color: #b45d77;
+}
+
+.exercise {
+  background: #faf7ff;
+  border-left: 4px solid #c5a4df;
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 8px;
+}
+
+.exercise p {
+  color: #776d80;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  color: #897b95;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 32px;
+  }
+
+  section {
+    padding: 22px;
+  }
+}

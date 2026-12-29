@@ -1,0 +1,324 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #393047;
+  background: #faf7ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  line-height: 1.7;
+}
+
+.hero {
+  background: linear-gradient(135deg, #e9dafa, #f8dce9);
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #80649a;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 60px);
+  color: #49365c;
+  margin: 15px 0 5px;
+}
+
+.hero h2 {
+  font-size: 23px;
+  color: #80649a;
+  font-weight: 500;
+}
+
+.hero-content > p:last-of-type {
+  margin-top: 12px;
+  color: #796b85;
+}
+
+.hero-line {
+  width: 55px;
+  height: 3px;
+  background: #b18acb;
+  margin: 25px auto 0;
+  border-radius: 5px;
+}
+
+main {
+  max-width: 1050px;
+  margin: 55px auto;
+  padding: 0 24px;
+}
+
+section {
+  background: #fff;
+  padding: 36px;
+  border-radius: 22px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 30px rgba(75, 49, 80, 0.05);
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-number {
+  font-size: 11px;
+  color: #aa80c5;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  color: #59446f;
+  margin: 5px 0;
+}
+
+.section-heading p {
+  color: #8a8093;
+  font-size: 14px;
+}
+
+.product-grid,
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #fdfbff;
+  border: 1px solid #eee4f6;
+  border-radius: 17px;
+  padding: 22px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(100, 70, 130, 0.08);
+}
+
+.product-image-container {
+  background: #f5effb;
+  border-radius: 13px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 15px;
+}
+
+.product-card h3,
+.course-card h3 {
+  color: #59446f;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.price {
+  color: #9a6bb1;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.rating {
+  color: #82758c;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-block;
+  background: #eee3fa;
+  color: #74549a;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 12px 5px 0 0;
+}
+
+.in {
+  background: #e5f4eb;
+  color: #528b70;
+}
+
+.out {
+  background: #fbe5eb;
+  color: #b45d77;
+}
+
+.course-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.course-card {
+  min-height: 175px;
+}
+
+.course-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.exercise-list {
+  display: grid;
+  gap: 18px;
+}
+
+.exercise-card {
+  background: #fdfbff;
+  border: 1px solid #eee4f6;
+  border-left: 4px solid #c5a4df;
+  padding: 22px;
+  border-radius: 13px;
+}
+
+.exercise-card h3 {
+  color: #654b80;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.card-content {
+  color: #776d80;
+  font-size: 14px;
+}
+
+.exercise-description {
+  margin-bottom: 15px;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: #f5effb;
+  padding: 15px;
+  border-radius: 13px;
+}
+
+.profile-card img {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-card h3 {
+  color: #59446f;
+  margin: 0;
+}
+
+.notification-list {
+  background: #f5effb;
+  padding: 8px 16px;
+  border-radius: 13px;
+}
+
+.notification {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9dff2;
+}
+
+.notification:last-child {
+  border-bottom: none;
+}
+
+.demo-content {
+  background: #f5effb;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.demo-content span {
+  font-size: 24px;
+}
+
+.closing-note {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.closing-note > p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: #aa80c5;
+}
+
+.closing-note h2 {
+  font-family: 'Playfair Display', serif;
+  color: #654b80;
+  font-size: 26px;
+  margin-top: 8px;
+}
+
+footer {
+  text-align: center;
+  background: #eee5f6;
+  padding: 30px 15px;
+  color: #806f8d;
+  font-size: 12px;
+}
+
+footer p:first-child {
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 700px) {
+  main {
+    margin: 30px auto;
+    padding: 0 15px;
+  }
+
+  section {
+    padding: 22px;
+  }
+
+  .product-grid,
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 65px 15px;
+  }
+}
