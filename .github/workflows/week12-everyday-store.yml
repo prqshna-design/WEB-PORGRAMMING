@@ -1,5 +1,5 @@
 
-name: Deploy Week 12 Friday
+name: Deploy Week 12 Friday Everyday Store
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
       - main
     paths:
       - 'WEB week12 (fri)/**'
-    - '.github/workflows/week12-everyday-store.yml'
+      - '.github/workflows/week12-everyday-store.yml'
   workflow_dispatch:
 
 permissions:
@@ -30,11 +30,11 @@ jobs:
         working-directory: WEB week12 (fri)
         run: npm install
 
-      - name: Build React project
+      - name: Build Everyday Store
         working-directory: WEB week12 (fri)
         run: npm run build
 
-      - name: Copy built website into main
+      - name: Deploy Week 12 Friday
         run: |
           rm -rf week12/fri
           mkdir -p week12/fri
@@ -48,6 +48,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No deployment changes."
           else
-            git commit -m "Deploy Week 12 Friday"
+            git commit -m "Deploy Week 12 Friday Everyday Store"
             git push origin HEAD:main
           fi
