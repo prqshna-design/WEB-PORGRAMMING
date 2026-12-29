@@ -1,0 +1,53 @@
+
+name: Deploy Week 12 Friday
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'WEB week12 (fri)/**'
+      - '.github/workflows/week12-friday.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: WEB week12 (fri)
+        run: npm install
+
+      - name: Build React project
+        working-directory: WEB week12 (fri)
+        run: npm run build
+
+      - name: Copy built website into main
+        run: |
+          rm -rf week12/fri
+          mkdir -p week12/fri
+          cp -r "WEB week12 (fri)/dist/." week12/fri/
+
+      - name: Commit and push deployment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add week12/fri
+          if git diff --cached --quiet; then
+            echo "No deployment changes."
+          else
+            git commit -m "Deploy Week 12 Friday"
+            git push origin HEAD:main
+          fi
