@@ -1,0 +1,43 @@
+
+name: Deploy Week 12 Friday
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'WEB week12 (fri)/**'
+      - '.github/workflows/week12-fri.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: WEB week12 (fri)
+        run: npm install
+
+      - name: Build React project
+        working-directory: WEB week12 (fri)
+        run: npm run build
+
+      - name: Deploy Week 12 Friday
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: './WEB week12 (fri)/dist'
+          destination_dir: 'week12/fri'
+          keep_files: true
