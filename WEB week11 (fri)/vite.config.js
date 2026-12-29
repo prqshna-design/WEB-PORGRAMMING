@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/WEB-PORGRAMMING/week12/fri/',
+  base: '/WEB-PORGRAMMING/week11/fri/',
 })
